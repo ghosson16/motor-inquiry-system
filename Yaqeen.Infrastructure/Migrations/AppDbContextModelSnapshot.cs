@@ -17,10 +17,75 @@ namespace Yaqeen.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.10")
+                .HasAnnotation("ProductVersion", "10.0.11")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+            modelBuilder.Entity("Yaqeen.Domain.Entities.Address", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("BuildingNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<Guid>("CitizenId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Street")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CitizenId");
+
+                    b.ToTable("Addresses", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("40192174-2f3c-423f-953b-6f1f446a645c"),
+                            BuildingNumber = "1234",
+                            CitizenId = new Guid("8d8de670-1c79-4d95-af74-a37ff86134d0"),
+                            City = "Riyadh",
+                            Street = "King Fahd Road"
+                        },
+                        new
+                        {
+                            Id = new Guid("ea6c5c74-b9d0-4140-8fad-e0b11708b39e"),
+                            BuildingNumber = "5678",
+                            CitizenId = new Guid("28ba514b-ce3e-4ef6-8397-4ff0e3491d5f"),
+                            City = "Jeddah",
+                            Street = "Prince Sultan Street"
+                        },
+                        new
+                        {
+                            Id = new Guid("55851bdb-efc4-4347-8ffd-b0e8fc9d1206"),
+                            BuildingNumber = "9012",
+                            CitizenId = new Guid("1884888d-aff5-440c-9b87-02f29b93ff0a"),
+                            City = "Dammam",
+                            Street = "Dhahran Street"
+                        },
+                        new
+                        {
+                            Id = new Guid("5ba3d82a-4787-473e-898d-30a954cbaeb8"),
+                            BuildingNumber = "3456",
+                            CitizenId = new Guid("e79340d5-87ce-4454-817c-9a190a3c6f91"),
+                            City = "Khobar",
+                            Street = "King Khalid Road"
+                        });
+                });
 
             modelBuilder.Entity("Yaqeen.Domain.Entities.Citizen", b =>
                 {
@@ -54,7 +119,7 @@ namespace Yaqeen.Infrastructure.Migrations
                     b.HasIndex("NationalId")
                         .IsUnique();
 
-                    b.ToTable("Citizens");
+                    b.ToTable("Citizens", (string)null);
 
                     b.HasData(
                         new
@@ -111,15 +176,11 @@ namespace Yaqeen.Infrastructure.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("Make")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                    b.Property<int>("MakeId")
+                        .HasColumnType("int");
 
-                    b.Property<string>("Model")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                    b.Property<int>("ModelId")
+                        .HasColumnType("int");
 
                     b.Property<int>("ModelYear")
                         .HasColumnType("int");
@@ -149,12 +210,16 @@ namespace Yaqeen.Infrastructure.Migrations
                     b.HasIndex("ChassisNumber")
                         .IsUnique();
 
+                    b.HasIndex("MakeId");
+
+                    b.HasIndex("ModelId");
+
                     b.HasIndex("OwnerNationalId");
 
                     b.HasIndex("SequenceNumber")
                         .IsUnique();
 
-                    b.ToTable("Vehicles");
+                    b.ToTable("Vehicles", (string)null);
 
                     b.HasData(
                         new
@@ -162,8 +227,8 @@ namespace Yaqeen.Infrastructure.Migrations
                             Id = new Guid("c577b19a-09a4-4f05-9e78-651104597ca4"),
                             ChassisNumber = "1NXBR32E4FZ123456",
                             Color = "Silver",
-                            Make = "Toyota",
-                            Model = "Camry",
+                            MakeId = 1,
+                            ModelId = 2,
                             ModelYear = 2023,
                             OwnerNationalId = "1234567892",
                             PlateLetters = "WXY",
@@ -174,9 +239,9 @@ namespace Yaqeen.Infrastructure.Migrations
                         {
                             Id = new Guid("3cdff30d-5239-4653-815c-eb52befcee1d"),
                             ChassisNumber = "1FA6P8CF5H5123456",
-                            Color = "Red",
-                            Make = "Ford",
-                            Model = "Mustang",
+                            Color = "Black",
+                            MakeId = 3,
+                            ModelId = 5,
                             ModelYear = 2021,
                             OwnerNationalId = "1234567895",
                             PlateLetters = "ABC",
@@ -188,8 +253,8 @@ namespace Yaqeen.Infrastructure.Migrations
                             Id = new Guid("9edb636d-a804-4ee8-bfec-c960f7d445e8"),
                             ChassisNumber = "5YJ3E1EA5LF123456",
                             Color = "White",
-                            Make = "Tesla",
-                            Model = "Model 3",
+                            MakeId = 5,
+                            ModelId = 10,
                             ModelYear = 2024,
                             OwnerNationalId = "1234567894",
                             PlateLetters = "KMR",
@@ -200,15 +265,191 @@ namespace Yaqeen.Infrastructure.Migrations
                         {
                             Id = new Guid("6e173cbe-6184-43b5-bd09-ab1b78babfd1"),
                             ChassisNumber = "WBA8E1C5XNF123456",
-                            Color = "Black",
-                            Make = "BMW",
-                            Model = "3 Series",
+                            Color = "blue",
+                            MakeId = 4,
+                            ModelId = 8,
                             ModelYear = 2022,
                             OwnerNationalId = "1234567899",
                             PlateLetters = "HJK",
                             PlateNumbers = "93",
                             SequenceNumber = "1122334455"
                         });
+                });
+
+            modelBuilder.Entity("Yaqeen.Domain.Entities.VehicleMake", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("VehicleMakes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Toyota"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Honda"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Ford"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Chevrolet"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Nissan"
+                        });
+                });
+
+            modelBuilder.Entity("Yaqeen.Domain.Entities.VehicleModel", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MakeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MakeId");
+
+                    b.HasIndex("Name", "MakeId")
+                        .IsUnique();
+
+                    b.ToTable("VehicleModels");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            MakeId = 1,
+                            Name = "Corolla"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            MakeId = 1,
+                            Name = "Camry"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            MakeId = 2,
+                            Name = "Civic"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            MakeId = 2,
+                            Name = "Accord"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            MakeId = 3,
+                            Name = "Taurus"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            MakeId = 3,
+                            Name = "Explorer"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            MakeId = 4,
+                            Name = "Tahoe"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            MakeId = 4,
+                            Name = "Silverado"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            MakeId = 5,
+                            Name = "Patrol"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            MakeId = 5,
+                            Name = "Altima"
+                        });
+                });
+
+            modelBuilder.Entity("Yaqeen.Domain.Entities.Address", b =>
+                {
+                    b.HasOne("Yaqeen.Domain.Entities.Citizen", "Citizen")
+                        .WithMany("Addresses")
+                        .HasForeignKey("CitizenId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Citizen");
+                });
+
+            modelBuilder.Entity("Yaqeen.Domain.Entities.Vehicle", b =>
+                {
+                    b.HasOne("Yaqeen.Domain.Entities.VehicleMake", "Make")
+                        .WithMany()
+                        .HasForeignKey("MakeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Yaqeen.Domain.Entities.VehicleModel", "Model")
+                        .WithMany()
+                        .HasForeignKey("ModelId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Make");
+
+                    b.Navigation("Model");
+                });
+
+            modelBuilder.Entity("Yaqeen.Domain.Entities.VehicleModel", b =>
+                {
+                    b.HasOne("Yaqeen.Domain.Entities.VehicleMake", "VehicleMake")
+                        .WithMany()
+                        .HasForeignKey("MakeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("VehicleMake");
+                });
+
+            modelBuilder.Entity("Yaqeen.Domain.Entities.Citizen", b =>
+                {
+                    b.Navigation("Addresses");
                 });
 #pragma warning restore 612, 618
         }

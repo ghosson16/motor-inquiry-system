@@ -16,6 +16,7 @@ builder.Services.AddApplicationServices(builder.Configuration);
 builder.Services.AddCustomRateLimiter(builder.Configuration);
 builder.Services.AddYaqeenHttpClient(builder.Configuration);
 builder.Services.AddCustomApiVersioning();
+builder.Services.AdddCustomDbContext(builder.Configuration);
 builder.Services.AddCustomLocalization();
 
 var app = builder.Build();

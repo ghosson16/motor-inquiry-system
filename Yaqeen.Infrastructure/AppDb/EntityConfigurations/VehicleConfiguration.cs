@@ -2,12 +2,14 @@
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Yaqeen.Domain.Entities;
 
-namespace Yaqeen.Infrastructure.AppDb.EntityConfigurations
+namespace Yaqeen.Infrastructure.ApplicationDb.EntityConfigurations
 {
     public class VehicleConfiguration : IEntityTypeConfiguration<Vehicle>
     {
         public void Configure(EntityTypeBuilder<Vehicle> builder)
         {
+            builder.ToTable("Vehicles");
+
             builder.HasKey(v => v.Id);
 
             builder.Property(v => v.SequenceNumber)
@@ -24,13 +26,15 @@ namespace Yaqeen.Infrastructure.AppDb.EntityConfigurations
                 .IsRequired()
                 .HasMaxLength(3);
 
-            builder.Property(v => v.Make)
-                .IsRequired()
-                .HasMaxLength(100);
+            builder.HasOne(v => v.Make)
+                .WithMany()
+                .HasForeignKey(v => v.MakeId)
+                .OnDelete(DeleteBehavior.Restrict);
 
-            builder.Property(v => v.Model)
-                .IsRequired()
-                .HasMaxLength(100);
+            builder.HasOne(v => v.Model)
+                .WithMany()
+                .HasForeignKey(v => v.ModelId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             builder.Property(v => v.ModelYear)
                 .IsRequired();
@@ -51,8 +55,6 @@ namespace Yaqeen.Infrastructure.AppDb.EntityConfigurations
             builder.HasIndex(v => v.OwnerNationalId);
 
 
-
-
             builder.HasData(
                 new Vehicle
                 {
@@ -60,8 +62,8 @@ namespace Yaqeen.Infrastructure.AppDb.EntityConfigurations
                     SequenceNumber = "1029384756",
                     PlateNumbers = "482",
                     PlateLetters = "WXY",
-                    Make = "Toyota",
-                    Model = "Camry",
+                    MakeId = 1,
+                    ModelId = 2,
                     ModelYear = 2023,
                     Color = "Silver",
                     ChassisNumber = "1NXBR32E4FZ123456",
@@ -73,10 +75,10 @@ namespace Yaqeen.Infrastructure.AppDb.EntityConfigurations
                     SequenceNumber = "5647382910",
                     PlateNumbers = "7",
                     PlateLetters = "ABC",
-                    Make = "Ford",
-                    Model = "Mustang",
+                    MakeId = 3,
+                    ModelId = 5,
                     ModelYear = 2021,
-                    Color = "Red",
+                    Color = "Black",
                     ChassisNumber = "1FA6P8CF5H5123456",
                     OwnerNationalId = "1234567895"
                 },
@@ -86,8 +88,8 @@ namespace Yaqeen.Infrastructure.AppDb.EntityConfigurations
                     SequenceNumber = "9876543210",
                     PlateNumbers = "8591",
                     PlateLetters = "KMR",
-                    Make = "Tesla",
-                    Model = "Model 3",
+                    MakeId = 5,
+                    ModelId = 10,
                     ModelYear = 2024,
                     Color = "White",
                     ChassisNumber = "5YJ3E1EA5LF123456",
@@ -99,10 +101,10 @@ namespace Yaqeen.Infrastructure.AppDb.EntityConfigurations
                     SequenceNumber = "1122334455",
                     PlateNumbers = "93",
                     PlateLetters = "HJK",
-                    Make = "BMW",
-                    Model = "3 Series",
+                    MakeId = 4,
+                    ModelId = 8,
                     ModelYear = 2022,
-                    Color = "Black",
+                    Color = "blue",
                     ChassisNumber = "WBA8E1C5XNF123456",
                     OwnerNationalId = "1234567899"
                 });

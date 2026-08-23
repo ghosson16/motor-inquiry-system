@@ -6,8 +6,13 @@
         public string SequenceNumber { get; set; } = string.Empty;
         public string PlateNumbers { get; set; } = string.Empty;
         public string PlateLetters { get; set; } = string.Empty;
-        public string Make { get; set; } = string.Empty;
-        public string Model { get; set; } = string.Empty;
+
+        public int MakeId { get; set; }
+        public VehicleMake Make { get; set; } = null!;
+
+        public int ModelId { get; set; }
+        public VehicleModel Model { get; set; } = null!;
+
         public int ModelYear { get; set; }
         public string Color { get; set; } = string.Empty;
         public string ChassisNumber { get; set; } = string.Empty;

@@ -11,5 +11,7 @@ namespace Yaqeen.Domain.Entities
         public GenderOptions Gender { get; set; }
         public string Nationality { get; set; } = string.Empty;
 
+        public ICollection<Address> Addresses { get; set; } = [];
+
     }
 }

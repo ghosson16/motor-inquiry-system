@@ -3,12 +3,14 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Yaqeen.Domain.Entities;
 using Yaqeen.Domain.Enums;
 
-namespace Yaqeen.Infrastructure.AppDb.EntityConfigurations
+namespace Yaqeen.Infrastructure.ApplicationDb.EntityConfigurations
 {
     public class CitizenConfiguration : IEntityTypeConfiguration<Citizen>
     {
         public void Configure(EntityTypeBuilder<Citizen> builder)
         {
+            builder.ToTable("Citizens");
+
             builder.HasKey(c => c.Id);
 
             builder.Property(c => c.NationalId)
@@ -26,10 +28,8 @@ namespace Yaqeen.Infrastructure.AppDb.EntityConfigurations
 
             builder.Property(c => c.Gender);
 
-
             builder.Property(c => c.Nationality)
                 .HasMaxLength(100);
-
 
 
             builder.HasData(
