@@ -84,6 +84,22 @@ namespace Yaqeen.Infrastructure.Migrations
                             CitizenId = new Guid("e79340d5-87ce-4454-817c-9a190a3c6f91"),
                             City = "Khobar",
                             Street = "King Khalid Road"
+                        },
+                        new
+                        {
+                            Id = new Guid("ff845ba1-4d15-4192-b5a3-c5365666e0fd"),
+                            BuildingNumber = "5678",
+                            CitizenId = new Guid("8d8de670-1c79-4d95-af74-a37ff86134d0"),
+                            City = "Riyadh",
+                            Street = "Olaya Street"
+                        },
+                        new
+                        {
+                            Id = new Guid("0db1ec17-7ef3-44d4-bb26-0fb604289acc"),
+                            BuildingNumber = "1234",
+                            CitizenId = new Guid("1884888d-aff5-440c-9b87-02f29b93ff0a"),
+                            City = "Jeddah",
+                            Street = "King Fahd Road"
                         });
                 });
 
@@ -93,8 +109,8 @@ namespace Yaqeen.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime>("DateOfBirth")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly>("DateOfBirth")
+                        .HasColumnType("date");
 
                     b.Property<string>("FullName")
                         .IsRequired()
@@ -125,7 +141,7 @@ namespace Yaqeen.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("8d8de670-1c79-4d95-af74-a37ff86134d0"),
-                            DateOfBirth = new DateTime(2008, 11, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateOfBirth = new DateOnly(2008, 11, 4),
                             FullName = "raghad",
                             Gender = 2,
                             NationalId = "1234567892",
@@ -134,7 +150,7 @@ namespace Yaqeen.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("28ba514b-ce3e-4ef6-8397-4ff0e3491d5f"),
-                            DateOfBirth = new DateTime(2006, 12, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateOfBirth = new DateOnly(2006, 12, 29),
                             FullName = "hessa",
                             Gender = 2,
                             NationalId = "1234567895",
@@ -143,7 +159,7 @@ namespace Yaqeen.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("1884888d-aff5-440c-9b87-02f29b93ff0a"),
-                            DateOfBirth = new DateTime(2005, 8, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateOfBirth = new DateOnly(2005, 8, 5),
                             FullName = "saud",
                             Gender = 1,
                             NationalId = "1234567894",
@@ -152,7 +168,7 @@ namespace Yaqeen.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("e79340d5-87ce-4454-817c-9a190a3c6f91"),
-                            DateOfBirth = new DateTime(2005, 5, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateOfBirth = new DateOnly(2005, 5, 24),
                             FullName = "faisal",
                             Gender = 1,
                             NationalId = "1234567899",

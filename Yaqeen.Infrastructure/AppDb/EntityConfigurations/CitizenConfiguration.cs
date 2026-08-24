@@ -37,7 +37,7 @@ namespace Yaqeen.Infrastructure.ApplicationDb.EntityConfigurations
                 {
                     Id = Guid.Parse("8D8DE670-1C79-4D95-AF74-A37FF86134D0"),
                     NationalId = "1234567892",
-                    DateOfBirth = new DateTime(2008, 11, 04),
+                    DateOfBirth = new DateOnly(2008, 11, 04),
                     FullName = "raghad",
                     Gender = GenderOptions.Female,
                     Nationality = "saudi"
@@ -46,7 +46,7 @@ namespace Yaqeen.Infrastructure.ApplicationDb.EntityConfigurations
                 {
                     Id = Guid.Parse("28BA514B-CE3E-4EF6-8397-4FF0E3491D5F"),
                     NationalId = "1234567895",
-                    DateOfBirth = new DateTime(2006, 12, 29),
+                    DateOfBirth = new DateOnly(2006, 12, 29),
                     FullName = "hessa",
                     Gender = GenderOptions.Female,
                     Nationality = "saudi"
@@ -55,7 +55,7 @@ namespace Yaqeen.Infrastructure.ApplicationDb.EntityConfigurations
                 {
                     Id = Guid.Parse("1884888D-AFF5-440C-9B87-02F29B93FF0A"),
                     NationalId = "1234567894",
-                    DateOfBirth = new DateTime(2005, 08, 05),
+                    DateOfBirth = new DateOnly(2005, 08, 05),
                     FullName = "saud",
                     Gender = GenderOptions.Male,
                     Nationality = "saudi"
@@ -64,7 +64,7 @@ namespace Yaqeen.Infrastructure.ApplicationDb.EntityConfigurations
                 {
                     Id = Guid.Parse("E79340D5-87CE-4454-817C-9A190A3C6F91"),
                     NationalId = "1234567899",
-                    DateOfBirth = new DateTime(2005, 05, 24),
+                    DateOfBirth = new DateOnly(2005, 05, 24),
                     FullName = "faisal",
                     Gender = GenderOptions.Male,
                     Nationality = "saudi"

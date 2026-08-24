@@ -61,6 +61,22 @@ namespace Yaqeen.Infrastructure.ApplicationDb.EntityConfigurations
                     City = "Khobar",
                     BuildingNumber = "3456",
                     CitizenId = Guid.Parse("E79340D5-87CE-4454-817C-9A190A3C6F91")
+                },
+                new Address
+                {
+                    Id = Guid.Parse("FF845BA1-4D15-4192-B5A3-C5365666E0FD"),
+                    Street = "Olaya Street",
+                    City = "Riyadh",
+                    BuildingNumber = "5678",
+                    CitizenId = Guid.Parse("8D8DE670-1C79-4D95-AF74-A37FF86134D0")
+                },
+                new Address
+                {
+                    Id = Guid.Parse("0DB1EC17-7EF3-44D4-BB26-0FB604289ACC"),
+                    Street = "King Fahd Road",
+                    City = "Jeddah",
+                    BuildingNumber = "1234",
+                    CitizenId = Guid.Parse("1884888D-AFF5-440C-9B87-02F29B93FF0A")
                 }
             );
         }
