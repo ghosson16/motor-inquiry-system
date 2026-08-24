@@ -7,22 +7,22 @@ namespace Yaqeen.Infrastructure.Repositories
 {
     public class VehicleRepository(AppDbContext db) : IVehicleRepository
     {
-        public async Task<Vehicle?> GetByPlateAsync(Vehicle vehicle, CancellationToken cancellationToken)
+        public async Task<Vehicle?> GetByPlateAsync(string plateNumbers, string PlateLetters, CancellationToken cancellationToken)
         {
             return await db.Vehicles
                 .AsNoTracking()
                 .FirstOrDefaultAsync(
-                v => v.PlateNumbers == vehicle.PlateNumbers
-                && v.PlateLetters == vehicle.PlateLetters,
+                v => v.PlateNumbers == plateNumbers
+                && v.PlateLetters == PlateLetters,
                 cancellationToken);
         }
 
-        public async Task<Vehicle?> GetBySequenceNumberAsync(Vehicle vehicle, CancellationToken cancellationToken)
+        public async Task<Vehicle?> GetBySequenceNumberAsync(string sequenceNumber, CancellationToken cancellationToken)
         {
             return await db.Vehicles
                 .AsNoTracking()
                 .FirstOrDefaultAsync(
-                v => v.SequenceNumber == vehicle.SequenceNumber,
+                v => v.SequenceNumber == sequenceNumber,
                 cancellationToken);
         }
     }

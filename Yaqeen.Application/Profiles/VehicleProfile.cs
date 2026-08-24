@@ -6,11 +6,8 @@ namespace Yaqeen.Application.Profiles
 {
     public class VehicleProfile : Profile
     {
-        public VehicleProfile() 
+        public VehicleProfile()
         {
-            CreateMap<SequenceNumberRequestDto, Vehicle>();
-            CreateMap<PlateRequestDto, Vehicle>();
-
             CreateMap<Vehicle, VehicleResponseDto>();
         }
     }

@@ -9,8 +9,5 @@
 
         public Guid CitizenId { get; set; }
         public Citizen Citizen { get; set; } = null!;
-
-
-
     }
 }

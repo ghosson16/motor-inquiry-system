@@ -7,14 +7,23 @@ namespace Yaqeen.Infrastructure.Repositories
 {
     public class CitizenRepository(AppDbContext db) : ICitizenRepository
     {
-        public async Task<Citizen?> GetByNationalIdAndBirthDateAsync(Citizen citizen, CancellationToken cancellationToken)
+       
+        public async Task<Citizen?> GetByNationalIdAndBirthDateAsync(string nationalId, DateTime dateOfBirth, CancellationToken cancellationToken)
         {
             return await db.Citizens
                 .AsNoTracking()
                 .FirstOrDefaultAsync(
-                c => c.NationalId == citizen.NationalId 
-                && c.DateOfBirth == citizen.DateOfBirth, 
+                c => c.NationalId == nationalId
+                && c.DateOfBirth == dateOfBirth,
                 cancellationToken);
+        }
+
+        public async Task<List<Address>?> GetAddressesByNationalIdAsync(string nationalId, CancellationToken cancellationToken)
+        {
+            return await db.Addresses
+                .AsNoTracking()
+                .Where(a => a.Citizen.NationalId == nationalId)
+                .ToListAsync(cancellationToken);
         }
     }
 }

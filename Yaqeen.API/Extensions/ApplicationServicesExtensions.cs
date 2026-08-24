@@ -8,6 +8,7 @@ using Yaqeen.Application.Profiles;
 using Yaqeen.Application.ServiceContracts;
 using Yaqeen.Application.Services;
 using Yaqeen.Domain.RepositoryContracts;
+using Yaqeen.Infrastructure.Lookups;
 using Yaqeen.Infrastructure.Repositories;
 
 namespace Yaqeen.API.Extensions
@@ -33,6 +34,8 @@ namespace Yaqeen.API.Extensions
                 {
                     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
                 });
+
+            services.AddSingleton<IVehicleLookupCache, VehicleLookupCache>();
 
             services.AddScoped<ICitizenService, CitizenService>();
             services.AddScoped<IVehicleService, VehicleService>();

@@ -8,9 +8,9 @@ namespace Yaqeen.Application.Profiles
     {
         public CitizenProfile()
         {
-            CreateMap<CitizenRequestDto, Citizen>();
-
             CreateMap<Citizen, CitizenResponseDto>();
+
+            CreateMap<Address, AddressResponseDto>();
         }
     }
 }

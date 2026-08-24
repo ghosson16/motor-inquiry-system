@@ -2,6 +2,7 @@ using Asp.Versioning.ApiExplorer;
 using Yaqeen.API.Extensions;
 using Yaqeen.API.Middlewares.Correlation;
 using Yaqeen.API.Middlewares.logging;
+using Yaqeen.Application.ServiceContracts;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -30,6 +31,12 @@ app.Use(async (context, next) =>
 
     await next();
 });
+
+using(var scope = app.Services.CreateScope())
+{
+    var vehicleLookupCache = scope.ServiceProvider.GetRequiredService<IVehicleLookupCache>();
+    await vehicleLookupCache.InitializeAsync();
+}
 
 app.UseCustomLocalization();
 app.UseMiddleware<CorrelationIdMiddleware>();
