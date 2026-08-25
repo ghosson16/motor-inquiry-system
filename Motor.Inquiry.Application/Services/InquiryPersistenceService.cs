@@ -35,7 +35,7 @@ namespace Motor.Inquiry.Application.Services
 
             mapper.Map(citizenDetails, existingCitizen);
 
-            if(citizenDetails.Addresses != null && citizenDetails.Addresses.Any())
+            if (citizenDetails.Addresses != null && citizenDetails.Addresses.Count != 0)
             {
                 existingCitizen.Addresses.Clear();
                 foreach (var addressDto in citizenDetails.Addresses)

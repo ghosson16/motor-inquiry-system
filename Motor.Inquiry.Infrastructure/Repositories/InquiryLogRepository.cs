@@ -15,6 +15,7 @@ namespace Motor.Inquiry.Infrastructure.Repositories
         public async Task<InquiryLog?> GetRecentInquiryAsync(string nationalId, string? sequenceNumber, string? plateNumbers, string? plateLetters, CancellationToken cancellationToken = default)
         {
             return await dbContext.InquiryLogs
+                .AsNoTracking()
                 .Include(x => x.Citizen)
                      .ThenInclude(x => x.Addresses)
                 .Include(x => x.Vehicle)
@@ -27,6 +28,7 @@ namespace Motor.Inquiry.Infrastructure.Repositories
         public async Task<InquiryLog?> GetByCitizenAndVehicleIdAsync(Guid citizenId, Guid vehicleId, CancellationToken cancellationToken = default)
         {
             return await dbContext.InquiryLogs
+                .AsNoTracking()
                 .FirstOrDefaultAsync(x => x.CitizenId == citizenId && x.VehicleId == vehicleId, cancellationToken);
         }
 

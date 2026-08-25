@@ -14,12 +14,17 @@ namespace Motor.Inquiry.Infrastructure.Repositories
 
         public async Task<Vehicle?> GetByPlateAsync(string plateNumbers, string plateLetters, CancellationToken cancellationToken = default)
         {
-            return await dbContext.Vehicles.FirstOrDefaultAsync(v => v.PlateNumbers == plateNumbers && v.PlateLetters == plateLetters, cancellationToken);
+            return await dbContext.Vehicles
+                .AsNoTracking()
+                .FirstOrDefaultAsync(v => v.PlateNumbers == plateNumbers &&
+                v.PlateLetters == plateLetters, cancellationToken);
         }
 
         public async Task<Vehicle?> GetBySequenceNumberAsync(string sequenceNumber, CancellationToken cancellationToken = default)
         {
-            return await dbContext.Vehicles.FirstOrDefaultAsync(v => v.SequenceNumber == sequenceNumber, cancellationToken);
+            return await dbContext.Vehicles
+                .AsNoTracking()
+                .FirstOrDefaultAsync(v => v.SequenceNumber == sequenceNumber, cancellationToken);
         }
 
         public void Update(Vehicle vehicle)

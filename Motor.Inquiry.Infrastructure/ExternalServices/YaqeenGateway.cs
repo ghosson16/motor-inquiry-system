@@ -1,6 +1,5 @@
 ﻿using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
-using Motor.Inquiry.Application.Common.Models;
 using Motor.Inquiry.Application.DTOs.External;
 using Motor.Inquiry.Application.Resources;
 using Motor.Inquiry.Application.ServiceContracts;
@@ -31,7 +30,7 @@ namespace Motor.Inquiry.Infrastructure.ExternalServices
 
             return await response.ReadOrThrowAsync<List<YaqeenAddressResponseDto>>(
                 localizer,
-                notFoundMessage: localizer["AddressNotFound"].Value, 
+                notFoundMessage: localizer["AddressNotFound"].Value,
                 cancellationToken: cancellationToken);
         }
 
@@ -53,7 +52,7 @@ namespace Motor.Inquiry.Infrastructure.ExternalServices
 
             return await response.ReadOrThrowAsync<YaqeenVehicleResponseDto>(
                 localizer,
-                notFoundMessage: localizer ["VehicleNotFoundByPlate"].Value,
+                notFoundMessage: localizer["VehicleNotFoundByPlate"].Value,
                 cancellationToken: cancellationToken
                 );
         }

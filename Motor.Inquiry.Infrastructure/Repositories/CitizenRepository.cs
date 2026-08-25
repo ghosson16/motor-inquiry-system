@@ -15,6 +15,7 @@ namespace Motor.Inquiry.Infrastructure.Repositories
         public async Task<Citizen?> GetByNationalIdAsync(string nationalId, CancellationToken cancellationToken = default)
         {
             return await dbContext.Citizens
+                .AsNoTracking()
                 .Include(c => c.Addresses)
                 .FirstOrDefaultAsync(c => c.NationalId == nationalId, cancellationToken);
         }
