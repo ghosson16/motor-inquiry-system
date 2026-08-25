@@ -15,7 +15,7 @@ namespace Motor.Inquiry.Application.DTOs.Validotors
 
             RuleFor(c => c.DateOfBirth)
                 .NotEmpty().WithMessage(localizer["DateOfBirthRequired"].Value)
-                .LessThanOrEqualTo(DateTime.Today).WithMessage(localizer["DateOfBirthFuture"].Value);
+                .LessThanOrEqualTo(DateOnly.FromDateTime(DateTime.Today)).WithMessage(localizer["DateOfBirthFuture"].Value);
 
             RuleFor(v => v).Custom((request, context) =>
             {

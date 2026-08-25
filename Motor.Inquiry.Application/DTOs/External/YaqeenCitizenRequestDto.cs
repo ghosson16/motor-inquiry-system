@@ -3,6 +3,6 @@
     public class YaqeenCitizenRequestDto
     {
         public string NationalId { get; set; } = string.Empty;
-        public DateTime DateOfBirth { get; set; }
+        public DateOnly DateOfBirth { get; set; }
     }
 }

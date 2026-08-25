@@ -26,15 +26,13 @@ namespace Motor.Inquiry.Infrastructure.AppDb.EntityConfigurations
                 .IsRequired()
                 .HasMaxLength(3);
 
-            builder.HasOne(v => v.Make)
-                .WithMany()
-                .HasForeignKey(v => v.MakeId)
-                .OnDelete(DeleteBehavior.Restrict);
+            builder.Property(v => v.Make)
+                .IsRequired()
+                .HasMaxLength(50);
 
-            builder.HasOne(v => v.Model)
-                .WithMany()
-                .HasForeignKey(v => v.ModelId)
-                .OnDelete(DeleteBehavior.Restrict);
+            builder.Property(v => v.Model)
+                .IsRequired()
+                .HasMaxLength(50);
 
             builder.Property(v => v.ModelYear)
                 .IsRequired();
@@ -48,10 +46,6 @@ namespace Motor.Inquiry.Infrastructure.AppDb.EntityConfigurations
                 .HasMaxLength(17);
             builder.HasIndex(v => v.ChassisNumber)
                 .IsUnique();
-
-            builder.Property(v => v.LastUpdateDate)
-                .IsRequired()
-                .HasDefaultValueSql("GETDATE()");
         }
     }
 }

@@ -29,13 +29,8 @@ namespace Motor.Inquiry.Infrastructure.AppDb.EntityConfigurations
 
             builder.Property(c => c.Gender);
 
-
             builder.Property(c => c.Nationality)
                 .HasMaxLength(100);
-
-            builder.Property(v => v.LastUpdateDate)
-                .IsRequired()
-                .HasDefaultValueSql("GETDATE()");
         }
     }
 }

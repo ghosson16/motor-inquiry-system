@@ -19,7 +19,7 @@ namespace Motor.Inquiry.Application.DTOs
         /// The date of birth of the owner in yyyy-mm-dd format and cannot be in the future.
         /// </summary>
         /// <example>2008-11-04</example>
-        public DateTime DateOfBirth { get; set; }
+        public DateOnly DateOfBirth { get; set; }
 
         /// <summary>
         /// The sequence number of the vehicle. Required if plate numbers and plate letters are not provided.

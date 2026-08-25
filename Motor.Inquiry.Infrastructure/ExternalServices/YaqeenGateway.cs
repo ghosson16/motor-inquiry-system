@@ -24,6 +24,17 @@ namespace Motor.Inquiry.Infrastructure.ExternalServices
                 cancellationToken: cancellationToken);
         }
 
+
+        public async Task<List<YaqeenAddressResponseDto>> GetAddressesAsync(string nationalId, CancellationToken cancellationToken)
+        {
+            var response = await httpClient.GetAsync($"{_endpointOptions.AddressByNationalIdEndpoint}{nationalId}/Addresses", cancellationToken);
+
+            return await response.ReadOrThrowAsync<List<YaqeenAddressResponseDto>>(
+                localizer,
+                notFoundMessage: localizer["AddressNotFound"].Value, 
+                cancellationToken: cancellationToken);
+        }
+
         public async Task<YaqeenVehicleResponseDto> GetVehicleDetailsBySequenceNumberAsync(string sequenceNumber, CancellationToken cancellationToken)
         {
             var response = await httpClient.GetAsync($"{_endpointOptions.VehicleBySequenceNumberEndpoint}{sequenceNumber}", cancellationToken);

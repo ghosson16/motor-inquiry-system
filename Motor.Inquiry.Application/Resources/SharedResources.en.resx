@@ -198,4 +198,7 @@
   <data name="OperationSuccess" xml:space="preserve">
     <value>operation completed successfully</value>
   </data>
+  <data name="AddressNotFound" xml:space="preserve">
+    <value>No Addresses found for the given national ID.</value>
+  </data>
 </root>

@@ -198,4 +198,7 @@
   <data name="OperationSuccess" xml:space="preserve">
     <value>اكتملت العملية بنجاح</value>
   </data>
+  <data name="AddressNotFound" xml:space="preserve">
+    <value>لا يوجد عناوين مسجلة لهذه الهوية</value>
+  </data>
 </root>

@@ -59,8 +59,8 @@ namespace Motor.Inquiry.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime>("DateOfBirth")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly>("DateOfBirth")
+                        .HasColumnType("date");
 
                     b.Property<string>("FullName")
                         .IsRequired()
@@ -69,11 +69,6 @@ namespace Motor.Inquiry.Infrastructure.Migrations
 
                     b.Property<int>("Gender")
                         .HasColumnType("int");
-
-                    b.Property<DateTime>("LastUpdateDate")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("NationalId")
                         .IsRequired()
@@ -107,6 +102,26 @@ namespace Motor.Inquiry.Infrastructure.Migrations
                         .HasColumnType("datetime2")
                         .HasDefaultValueSql("GETUTCDATE()");
 
+                    b.Property<DateOnly>("DateOfBirth")
+                        .HasColumnType("date");
+
+                    b.Property<string>("NationalId")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("PlateLetters")
+                        .HasMaxLength(3)
+                        .HasColumnType("nvarchar(3)");
+
+                    b.Property<string>("PlateNumbers")
+                        .HasMaxLength(4)
+                        .HasColumnType("nvarchar(4)");
+
+                    b.Property<string>("SequenceNumber")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
                     b.Property<Guid>("VehicleId")
                         .HasColumnType("uniqueidentifier");
 
@@ -135,16 +150,15 @@ namespace Motor.Inquiry.Infrastructure.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<DateTime>("LastUpdateDate")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValueSql("GETDATE()");
+                    b.Property<string>("Make")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("MakeId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("ModelId")
-                        .HasColumnType("int");
+                    b.Property<string>("Model")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<int>("ModelYear")
                         .HasColumnType("int");
@@ -169,144 +183,10 @@ namespace Motor.Inquiry.Infrastructure.Migrations
                     b.HasIndex("ChassisNumber")
                         .IsUnique();
 
-                    b.HasIndex("MakeId");
-
-                    b.HasIndex("ModelId");
-
                     b.HasIndex("SequenceNumber")
                         .IsUnique();
 
                     b.ToTable("Vehicles", (string)null);
-                });
-
-            modelBuilder.Entity("Motor.Inquiry.Domain.Entities.VehicleMake", b =>
-                {
-                    b.Property<int>("Id")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Name")
-                        .IsUnique();
-
-                    b.ToTable("VehicleMakes", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Name = "Toyota"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Name = "Honda"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Name = "Ford"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Name = "Chevrolet"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Name = "Nissan"
-                        });
-                });
-
-            modelBuilder.Entity("Motor.Inquiry.Domain.Entities.VehicleModel", b =>
-                {
-                    b.Property<int>("Id")
-                        .HasColumnType("int");
-
-                    b.Property<int>("MakeId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("MakeId");
-
-                    b.HasIndex("Name", "MakeId")
-                        .IsUnique();
-
-                    b.ToTable("VehicleModels", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            MakeId = 1,
-                            Name = "Corolla"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            MakeId = 1,
-                            Name = "Camry"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            MakeId = 2,
-                            Name = "Civic"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            MakeId = 2,
-                            Name = "Accord"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            MakeId = 3,
-                            Name = "Taurus"
-                        },
-                        new
-                        {
-                            Id = 6,
-                            MakeId = 3,
-                            Name = "Explorer"
-                        },
-                        new
-                        {
-                            Id = 7,
-                            MakeId = 4,
-                            Name = "Tahoe"
-                        },
-                        new
-                        {
-                            Id = 8,
-                            MakeId = 4,
-                            Name = "Silverado"
-                        },
-                        new
-                        {
-                            Id = 9,
-                            MakeId = 5,
-                            Name = "Patrol"
-                        },
-                        new
-                        {
-                            Id = 10,
-                            MakeId = 5,
-                            Name = "Altima"
-                        });
                 });
 
             modelBuilder.Entity("Motor.Inquiry.Domain.Entities.Address", b =>
@@ -337,36 +217,6 @@ namespace Motor.Inquiry.Infrastructure.Migrations
                     b.Navigation("Citizen");
 
                     b.Navigation("Vehicle");
-                });
-
-            modelBuilder.Entity("Motor.Inquiry.Domain.Entities.Vehicle", b =>
-                {
-                    b.HasOne("Motor.Inquiry.Domain.Entities.VehicleMake", "Make")
-                        .WithMany()
-                        .HasForeignKey("MakeId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("Motor.Inquiry.Domain.Entities.VehicleModel", "Model")
-                        .WithMany()
-                        .HasForeignKey("ModelId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Make");
-
-                    b.Navigation("Model");
-                });
-
-            modelBuilder.Entity("Motor.Inquiry.Domain.Entities.VehicleModel", b =>
-                {
-                    b.HasOne("Motor.Inquiry.Domain.Entities.VehicleMake", "VehicleMake")
-                        .WithMany()
-                        .HasForeignKey("MakeId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("VehicleMake");
                 });
 
             modelBuilder.Entity("Motor.Inquiry.Domain.Entities.Citizen", b =>

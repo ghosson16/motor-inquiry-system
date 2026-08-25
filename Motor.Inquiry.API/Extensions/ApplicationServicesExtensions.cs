@@ -6,7 +6,9 @@ using Motor.Inquiry.Application.Options;
 using Motor.Inquiry.Application.Profiles;
 using Motor.Inquiry.Application.ServiceContracts;
 using Motor.Inquiry.Application.Services;
+using Motor.Inquiry.Domain.RepositoryContracts;
 using Motor.Inquiry.Infrastructure.Options;
+using Motor.Inquiry.Infrastructure.Repositories;
 
 namespace Motor.Inquiry.API.Extensions
 {
@@ -27,10 +29,17 @@ namespace Motor.Inquiry.API.Extensions
 
             services.Configure<CacheOptions>(configuration.GetSection(CacheOptions.SectionName));
             services.Configure<YaqeenEndpointOptions>(configuration.GetSection(YaqeenEndpointOptions.SectionName));
+            services.Configure<InquiryOptions>(configuration.GetSection(InquiryOptions.SectionName));
 
 
             services.AddTransient<HttpLoggingHandler>();
             services.AddScoped<IInquiryService, InquiryService>();
+            services.AddScoped<IYaqeenCacheService, YaqeenCacheService>();
+            services.AddScoped<IInquiryPersistenceService, InquiryPersistenceService>();
+
+            services.AddScoped<ICitizenRepository, CitizenRepository>();
+            services.AddScoped<IVehicleRepository, VehicleRepository>();
+            services.AddScoped<IInquiryLogRepository, InquiryLogRepository>();
 
             services.AddValidatorsFromAssembly(typeof(InquiryRequestDtoValidator).Assembly);
 
