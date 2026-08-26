@@ -5,24 +5,14 @@ using Motor.Inquiry.Infrastructure.AppDb;
 
 namespace Motor.Inquiry.Infrastructure.Repositories
 {
-    public class CitizenRepository(AppDbContext dbContext) : ICitizenRepository
+    public class CitizenRepository(AppDbContext dbContext) : BaseRepository<Citizen>(dbContext), ICitizenRepository
     {
-        public async Task AddAsync(Citizen citizen, CancellationToken cancellationToken = default)
-        {
-            await dbContext.Citizens.AddAsync(citizen, cancellationToken);
-        }
-
         public async Task<Citizen?> GetByNationalIdAsync(string nationalId, CancellationToken cancellationToken = default)
         {
-            return await dbContext.Citizens
-                .AsNoTracking()
+            return await _dbSet
                 .Include(c => c.Addresses)
                 .FirstOrDefaultAsync(c => c.NationalId == nationalId, cancellationToken);
         }
 
-        public void Update(Citizen citizen)
-        {
-            dbContext.Citizens.Update(citizen);
-        }
     }
 }

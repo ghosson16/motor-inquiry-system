@@ -20,84 +20,82 @@ namespace Motor.Inquiry.Application.Services
             var vehicle = await UpsertVehicleAsync(vehicleDetails, cancellationToken);
 
             await UpsertInquiryLogAsync(citizen, vehicle, cancellationToken);
+
+            if (logger.IsEnabled(LogLevel.Information))
+                logger.LogInformation("Inquiry data saved to the database for Citizen NationalId: {NationalId} and Vehicle SequenceNumber: {SequenceNumber}",
+                    citizen.NationalId, vehicle.SequenceNumber);
+
             await inquiryLogRepository.SaveChangeAsync(cancellationToken);
         }
 
         private async Task<Citizen> UpsertCitizenAsync(YaqeenCitizenResponseDto citizenDetails, CancellationToken cancellationToken)
         {
-            var existingCitizen = await citizenRepository.GetByNationalIdAsync(citizenDetails.NationalId, cancellationToken);
-            if (existingCitizen is null)
-            {
-                var newCitizen = mapper.Map<Citizen>(citizenDetails);
-                await citizenRepository.AddAsync(newCitizen, cancellationToken);
-                return newCitizen;
-            }
+            var mappedCitizen = mapper.Map<Citizen>(citizenDetails);
 
-            mapper.Map(citizenDetails, existingCitizen);
-
-            if (citizenDetails.Addresses != null && citizenDetails.Addresses.Count != 0)
-            {
-                existingCitizen.Addresses.Clear();
-                foreach (var addressDto in citizenDetails.Addresses)
+            return await citizenRepository.UpsertAsync(
+                getExistingFunc: async () => await citizenRepository.GetByNationalIdAsync(citizenDetails.NationalId, cancellationToken),
+                entityToMap: mappedCitizen,
+                CustomUpdate: (existingCitizen) =>
                 {
-                    var address = mapper.Map<Address>(addressDto);
-                    existingCitizen.Addresses.Add(address);
-                }
-            }
-
-            citizenRepository.Update(existingCitizen);
-            return existingCitizen;
+                    if (citizenDetails.Addresses != null && citizenDetails.Addresses.Count != 0)
+                    {
+                        existingCitizen.Addresses.Clear();
+                        foreach (var addressDto in citizenDetails.Addresses)
+                        {
+                            var address = mapper.Map<Address>(addressDto);
+                            existingCitizen.Addresses.Add(address);
+                        }
+                    }
+                },
+                cancellationToken: cancellationToken);
         }
 
         private async Task<Vehicle> UpsertVehicleAsync(YaqeenVehicleResponseDto vehicleDetails, CancellationToken cancellationToken)
         {
-            Vehicle? existingVehicle = null;
-            if (!string.IsNullOrEmpty(vehicleDetails.SequenceNumber))
-            {
-                existingVehicle = await vehicleRepository.GetBySequenceNumberAsync(vehicleDetails.SequenceNumber, cancellationToken);
-            }
-            else if (!string.IsNullOrEmpty(vehicleDetails.PlateNumbers) && !string.IsNullOrEmpty(vehicleDetails.PlateLetters))
-            {
-                existingVehicle = await vehicleRepository.GetByPlateAsync(vehicleDetails.PlateNumbers, vehicleDetails.PlateLetters, cancellationToken);
-            }
+            var mappedVehicle = mapper.Map<Vehicle>(vehicleDetails);
 
-            if (existingVehicle is null)
-            {
-                var newVehicle = mapper.Map<Vehicle>(vehicleDetails);
-                await vehicleRepository.AddAsync(newVehicle, cancellationToken);
-                return newVehicle;
-            }
-            mapper.Map(vehicleDetails, existingVehicle);
-            vehicleRepository.Update(existingVehicle);
-            return existingVehicle;
+            return await vehicleRepository.UpsertAsync(
+                getExistingFunc: async () =>
+                {
+                    if (!string.IsNullOrEmpty(vehicleDetails.SequenceNumber))
+                    {
+                        return await vehicleRepository.GetBySequenceNumberAsync(vehicleDetails.SequenceNumber, cancellationToken);
+                    }
+                    else
+                    {
+                        return await vehicleRepository.GetByPlateAsync(vehicleDetails.PlateNumbers, vehicleDetails.PlateLetters, cancellationToken);
+                    }
+                },
+                entityToMap: mappedVehicle,
+                CustomUpdate: null,
+                cancellationToken: cancellationToken);
         }
 
-        private async Task UpsertInquiryLogAsync(
+        private async Task<InquiryLog> UpsertInquiryLogAsync(
             Citizen citizen,
             Vehicle vehicle,
             CancellationToken cancellationToken)
         {
-            var existingInquiryLog = await inquiryLogRepository.GetByCitizenAndVehicleIdAsync(citizen.Id, vehicle.Id, cancellationToken);
-            if (existingInquiryLog is null)
+            var newInquiryLog = new InquiryLog
             {
-                var newInquiryLog = new InquiryLog
+                CitizenId = citizen.Id,
+                VehicleId = vehicle.Id,
+                NationalId = citizen.NationalId,
+                DateOfBirth = citizen.DateOfBirth,
+                SequenceNumber = vehicle.SequenceNumber,
+                PlateNumbers = vehicle.PlateNumbers,
+                PlateLetters = vehicle.PlateLetters,
+                CreatedDate = DateTime.UtcNow
+            };
+
+            return await inquiryLogRepository.UpsertAsync(
+                getExistingFunc: async () => await inquiryLogRepository.GetByCitizenAndVehicleIdAsync(citizen.Id, vehicle.Id, cancellationToken),
+                entityToMap: newInquiryLog,
+                CustomUpdate: (existingInquiryLog) =>
                 {
-                    CitizenId = citizen.Id,
-                    VehicleId = vehicle.Id,
-                    NationalId = citizen.NationalId,
-                    DateOfBirth = citizen.DateOfBirth,
-                    SequenceNumber = vehicle.SequenceNumber,
-                    PlateNumbers = vehicle.PlateNumbers,
-                    PlateLetters = vehicle.PlateLetters,
-                    CreatedDate = DateTime.UtcNow
-                };
-                await inquiryLogRepository.AddAsync(newInquiryLog, cancellationToken);
-            }
-            else
-            {
-                existingInquiryLog.CreatedDate = DateTime.UtcNow;
-                inquiryLogRepository.UpdateAsync(existingInquiryLog);
-            }
+                    existingInquiryLog.CreatedDate = DateTime.UtcNow;
+                },
+                cancellationToken: cancellationToken);
         }
     }
 }

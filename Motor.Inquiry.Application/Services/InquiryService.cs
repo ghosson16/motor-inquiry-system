@@ -33,6 +33,10 @@ namespace Motor.Inquiry.Application.Services
 
             if (existingInquiry is not null && existingInquiry.CreatedDate >= DateTime.UtcNow.AddDays(- _inquiryOptions.LogRetentionDays))
             {
+                if(logger.IsEnabled(LogLevel.Information))
+                logger.LogInformation("Valid inquiry record retrieved from the database for Citizen NationalId: {NationalId} and Vehicle SequenceNumber: {SequenceNumber}",
+                    inquiryRequest.NationalId, inquiryRequest.SequenceNumber);
+
                 return mapper.Map<InquiryResponseDto>(existingInquiry.Vehicle);
             }
 

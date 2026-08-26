@@ -5,17 +5,13 @@ using Motor.Inquiry.Infrastructure.AppDb;
 
 namespace Motor.Inquiry.Infrastructure.Repositories
 {
-    public class InquiryLogRepository(AppDbContext dbContext) : IInquiryLogRepository
+    public class InquiryLogRepository(AppDbContext dbContext) : BaseRepository<InquiryLog>(dbContext), IInquiryLogRepository
     {
-        public async Task AddAsync(InquiryLog inquiryLog, CancellationToken cancellationToken = default)
-        {
-            await dbContext.InquiryLogs.AddAsync(inquiryLog, cancellationToken);
-        }
+        private readonly AppDbContext _dbContext = dbContext;
 
         public async Task<InquiryLog?> GetRecentInquiryAsync(string nationalId, string? sequenceNumber, string? plateNumbers, string? plateLetters, CancellationToken cancellationToken = default)
         {
-            return await dbContext.InquiryLogs
-                .AsNoTracking()
+            return await _dbSet
                 .Include(x => x.Citizen)
                      .ThenInclude(x => x.Addresses)
                 .Include(x => x.Vehicle)
@@ -27,19 +23,13 @@ namespace Motor.Inquiry.Infrastructure.Repositories
 
         public async Task<InquiryLog?> GetByCitizenAndVehicleIdAsync(Guid citizenId, Guid vehicleId, CancellationToken cancellationToken = default)
         {
-            return await dbContext.InquiryLogs
-                .AsNoTracking()
+            return await _dbSet
                 .FirstOrDefaultAsync(x => x.CitizenId == citizenId && x.VehicleId == vehicleId, cancellationToken);
-        }
-
-        public void UpdateAsync(InquiryLog inquiryLog)
-        {
-            dbContext.InquiryLogs.Update(inquiryLog);
         }
 
         public async Task<int> SaveChangeAsync(CancellationToken cancellationToken = default)
         {
-            return await dbContext.SaveChangesAsync(cancellationToken);
+            return await _dbContext.SaveChangesAsync(cancellationToken);
         }
 
     }

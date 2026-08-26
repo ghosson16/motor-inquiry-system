@@ -2,10 +2,8 @@
 
 namespace Motor.Inquiry.Domain.RepositoryContracts
 {
-    public interface ICitizenRepository
+    public interface ICitizenRepository :IBaseRepository<Citizen>
     {
         Task<Citizen?> GetByNationalIdAsync(string nationalId, CancellationToken cancellationToken = default);
-        Task AddAsync(Citizen citizen, CancellationToken cancellationToken = default);
-        void Update(Citizen citizen);
     }
 }

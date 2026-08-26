@@ -37,6 +37,7 @@ namespace Motor.Inquiry.API.Extensions
             services.AddScoped<IYaqeenCacheService, YaqeenCacheService>();
             services.AddScoped<IInquiryPersistenceService, InquiryPersistenceService>();
 
+            services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
             services.AddScoped<ICitizenRepository, CitizenRepository>();
             services.AddScoped<IVehicleRepository, VehicleRepository>();
             services.AddScoped<IInquiryLogRepository, InquiryLogRepository>();
