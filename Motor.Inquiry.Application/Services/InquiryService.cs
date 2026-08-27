@@ -15,7 +15,8 @@ using Motor.Inquiry.Domain.RepositoryContracts;
 namespace Motor.Inquiry.Application.Services
 {
     public class InquiryService(IMapper mapper, IValidator<InquiryRequestDto> validator, ILogger<IInquiryService> logger, IOptions<InquiryOptions> inquiryOptions, IStringLocalizer<SharedResources> localizer,
-       IYaqeenCacheService yaqeenCacheService, IInquiryPersistenceService inquiryPersistenceService, IInquiryLogRepository inquiryLogRepository) : IInquiryService
+       IYaqeenCacheService yaqeenCacheService, IInquiryPersistenceService inquiryPersistenceService, IInquiryLogRepository inquiryLogRepository,
+       IVehicleLookupCache vehicleLookup) : IInquiryService
     {
         private readonly InquiryOptions _inquiryOptions = inquiryOptions.Value;
 
@@ -35,9 +36,12 @@ namespace Motor.Inquiry.Application.Services
             {
                 if(logger.IsEnabled(LogLevel.Information))
                 logger.LogInformation("Valid inquiry record retrieved from the database for Citizen NationalId: {NationalId} and Vehicle SequenceNumber: {SequenceNumber}",
-                    inquiryRequest.NationalId, inquiryRequest.SequenceNumber);
+                    existingInquiry.NationalId, existingInquiry.SequenceNumber);
+                var vehicle = mapper.Map<InquiryResponseDto>(existingInquiry.Vehicle);
 
-                return mapper.Map<InquiryResponseDto>(existingInquiry.Vehicle);
+                vehicle.Make = vehicleLookup.GetMakeName(existingInquiry.Vehicle.MakeId);
+                vehicle.Model = vehicleLookup.GetModelName(existingInquiry.Vehicle.MakeId);
+                return vehicle ?? throw new BadRequestException(localizer["FailedToProcessRequest"].Value);
             }
 
             var yaqeenCitizenRequest = mapper.Map<YaqeenCitizenRequestDto>(inquiryRequest);

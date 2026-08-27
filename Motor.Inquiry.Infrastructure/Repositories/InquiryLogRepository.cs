@@ -5,9 +5,9 @@ using Motor.Inquiry.Infrastructure.AppDb;
 
 namespace Motor.Inquiry.Infrastructure.Repositories
 {
-    public class InquiryLogRepository(AppDbContext dbContext) : BaseRepository<InquiryLog>(dbContext), IInquiryLogRepository
+    public class InquiryLogRepository(AppDbContext dbContext) : BaseRepository<InquiryLog>(dbContext: dbContext), IInquiryLogRepository
     {
-        private readonly AppDbContext _dbContext = dbContext;
+        private readonly AppDbContext dbContext = dbContext;
 
         public async Task<InquiryLog?> GetRecentInquiryAsync(string nationalId, string? sequenceNumber, string? plateNumbers, string? plateLetters, CancellationToken cancellationToken = default)
         {
@@ -29,7 +29,7 @@ namespace Motor.Inquiry.Infrastructure.Repositories
 
         public async Task<int> SaveChangeAsync(CancellationToken cancellationToken = default)
         {
-            return await _dbContext.SaveChangesAsync(cancellationToken);
+            return await dbContext.SaveChangesAsync(cancellationToken);
         }
 
     }

@@ -2,6 +2,7 @@ using Asp.Versioning.ApiExplorer;
 using Motor.Inquiry.API.Extensions;
 using Motor.Inquiry.API.Middlewares.Correlation;
 using Motor.Inquiry.API.Middlewares.Logging;
+using Motor.Inquiry.Application.ServiceContracts;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,6 +32,12 @@ app.Use(async (context, next) =>
 
     await next();
 });
+
+using (var scope = app.Services.CreateScope())
+{
+    var vehicleLookupCache = scope.ServiceProvider.GetRequiredService<IVehicleLookupCache>();
+    await vehicleLookupCache.InitializeAsync();
+}
 
 app.UseCustomLocalization();
 app.UseMiddleware<CorrelationIdMiddleware>();

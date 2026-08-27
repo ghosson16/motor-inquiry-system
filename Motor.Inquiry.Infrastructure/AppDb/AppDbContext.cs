@@ -8,7 +8,13 @@ namespace Motor.Inquiry.Infrastructure.AppDb
 
         public DbSet<Citizen> Citizens => Set<Citizen>();
         public DbSet<Address> Addresses => Set<Address>();
+
+
         public DbSet<Vehicle> Vehicles => Set<Vehicle>();
+        public DbSet<VehicleMake> VehicleMakes => Set<VehicleMake>();
+        public DbSet<VehicleModel> VehicleModels => Set<VehicleModel>();
+
+
         public DbSet<InquiryLog> InquiryLogs => Set<InquiryLog>();
 
 

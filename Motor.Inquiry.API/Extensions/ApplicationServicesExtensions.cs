@@ -7,6 +7,7 @@ using Motor.Inquiry.Application.Profiles;
 using Motor.Inquiry.Application.ServiceContracts;
 using Motor.Inquiry.Application.Services;
 using Motor.Inquiry.Domain.RepositoryContracts;
+using Motor.Inquiry.Infrastructure.Lookups;
 using Motor.Inquiry.Infrastructure.Options;
 using Motor.Inquiry.Infrastructure.Repositories;
 
@@ -31,6 +32,7 @@ namespace Motor.Inquiry.API.Extensions
             services.Configure<YaqeenEndpointOptions>(configuration.GetSection(YaqeenEndpointOptions.SectionName));
             services.Configure<InquiryOptions>(configuration.GetSection(InquiryOptions.SectionName));
 
+            services.AddSingleton<IVehicleLookupCache, VehicleLookupCache>();
 
             services.AddTransient<HttpLoggingHandler>();
             services.AddScoped<IInquiryService, InquiryService>();

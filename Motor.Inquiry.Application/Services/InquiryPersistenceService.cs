@@ -8,7 +8,8 @@ using Motor.Inquiry.Domain.RepositoryContracts;
 namespace Motor.Inquiry.Application.Services
 {
     public class InquiryPersistenceService(IMapper mapper, ILogger<InquiryPersistenceService> logger,
-        ICitizenRepository citizenRepository, IVehicleRepository vehicleRepository, IInquiryLogRepository inquiryLogRepository) : IInquiryPersistenceService
+        ICitizenRepository citizenRepository, IVehicleRepository vehicleRepository, IInquiryLogRepository inquiryLogRepository,
+        IVehicleLookupCache vehicleLookup) : IInquiryPersistenceService
     {
 
         public async Task SaveInquiryToDbAsync(
@@ -53,6 +54,16 @@ namespace Motor.Inquiry.Application.Services
         private async Task<Vehicle> UpsertVehicleAsync(YaqeenVehicleResponseDto vehicleDetails, CancellationToken cancellationToken)
         {
             var mappedVehicle = mapper.Map<Vehicle>(vehicleDetails);
+
+            if(!string.IsNullOrEmpty(vehicleDetails.Make) && !string.IsNullOrEmpty(vehicleDetails.Model))
+            {
+                var makeId = vehicleLookup.GetOrCreateMakeId(vehicleDetails.Make);
+                var modelId =  vehicleLookup.GetOrCreateModelId(vehicleDetails.Model, makeId);
+
+                mappedVehicle.MakeId = makeId;
+                mappedVehicle.ModelId = modelId;
+            }
+
 
             return await vehicleRepository.UpsertAsync(
                 getExistingFunc: async () =>

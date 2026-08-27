@@ -150,15 +150,11 @@ namespace Motor.Inquiry.Infrastructure.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("Make")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                    b.Property<int>("MakeId")
+                        .HasColumnType("int");
 
-                    b.Property<string>("Model")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                    b.Property<int>("ModelId")
+                        .HasColumnType("int");
 
                     b.Property<int>("ModelYear")
                         .HasColumnType("int");
@@ -183,10 +179,61 @@ namespace Motor.Inquiry.Infrastructure.Migrations
                     b.HasIndex("ChassisNumber")
                         .IsUnique();
 
+                    b.HasIndex("MakeId");
+
+                    b.HasIndex("ModelId");
+
                     b.HasIndex("SequenceNumber")
                         .IsUnique();
 
                     b.ToTable("Vehicles", (string)null);
+                });
+
+            modelBuilder.Entity("Motor.Inquiry.Domain.Entities.VehicleMake", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("VehicleMakes");
+                });
+
+            modelBuilder.Entity("Motor.Inquiry.Domain.Entities.VehicleModel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("MakeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MakeId");
+
+                    b.HasIndex("Name", "MakeId")
+                        .IsUnique();
+
+                    b.ToTable("VehicleModels");
                 });
 
             modelBuilder.Entity("Motor.Inquiry.Domain.Entities.Address", b =>
@@ -217,6 +264,36 @@ namespace Motor.Inquiry.Infrastructure.Migrations
                     b.Navigation("Citizen");
 
                     b.Navigation("Vehicle");
+                });
+
+            modelBuilder.Entity("Motor.Inquiry.Domain.Entities.Vehicle", b =>
+                {
+                    b.HasOne("Motor.Inquiry.Domain.Entities.VehicleMake", "Make")
+                        .WithMany()
+                        .HasForeignKey("MakeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Motor.Inquiry.Domain.Entities.VehicleModel", "Model")
+                        .WithMany()
+                        .HasForeignKey("ModelId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Make");
+
+                    b.Navigation("Model");
+                });
+
+            modelBuilder.Entity("Motor.Inquiry.Domain.Entities.VehicleModel", b =>
+                {
+                    b.HasOne("Motor.Inquiry.Domain.Entities.VehicleMake", "VehicleMake")
+                        .WithMany()
+                        .HasForeignKey("MakeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("VehicleMake");
                 });
 
             modelBuilder.Entity("Motor.Inquiry.Domain.Entities.Citizen", b =>
