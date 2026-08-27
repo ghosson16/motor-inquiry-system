@@ -18,8 +18,8 @@ namespace Yaqeen.API.Middlewares.ExceptionHandlers
 
             var errorDetails = string.Join(" | ", fluentEx.Errors.Select(e => e.ErrorMessage));
 
-            logger.LogWarning("Validation failed at {path}: {message}",
-                    httpContext.Request.Path, errorDetails);
+            logger.LogWarning("Exception {exceptionType} occurred on path {path}",
+                exception.GetType().Name, httpContext.Request.Path);
 
             httpContext.Response.StatusCode = StatusCodes.Status400BadRequest;
 

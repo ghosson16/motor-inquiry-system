@@ -16,8 +16,8 @@ namespace Motor.Inquiry.API.Middlewares.ExceptionHandlers
             CancellationToken cancellationToken)
         {
 
-            logger.LogError("Unhandled Server error occurred on path {path} :Message: {message}",
-                httpContext.Request.Path, exception.Message);
+            logger.LogWarning("Exception {exceptionType} occurred on path {path}",
+                exception.GetType().Name, httpContext.Request.Path);
 
             var statusCode = StatusCodes.Status500InternalServerError;
             httpContext.Response.StatusCode = statusCode;

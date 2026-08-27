@@ -17,8 +17,9 @@ namespace Yaqeen.API.Middlewares.ExceptionHandlers
             }
 
 
-            logger.LogWarning("Exception occurred on path {path}: {message}",
-                    httpContext.Request.Path, exception.Message);
+            logger.LogWarning("Exception {exceptionType} occurred on path {path}",
+                exception.GetType().Name, httpContext.Request.Path);
+
             var statusCode = (int)appException.StatusCode;
             httpContext.Response.StatusCode = statusCode;
 
