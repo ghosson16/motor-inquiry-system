@@ -65,6 +65,9 @@ namespace Motor.Inquiry.Application.Services
 
             var inquiryResponse = mapper.Map<InquiryResponseDto>(inquiryLog);
 
+            inquiryResponse.Vehicle.Make = vehicleLookup.GetMakeName(inquiryLog.Vehicle.MakeId);
+            inquiryResponse.Vehicle.Model = vehicleLookup.GetModelName(inquiryLog.Vehicle.MakeId);
+
             return inquiryResponse ?? throw new BadRequestException(localizer["FailedToProcessRequest"].Value);
         }
 
