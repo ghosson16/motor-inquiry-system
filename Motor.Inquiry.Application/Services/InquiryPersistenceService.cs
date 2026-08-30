@@ -12,7 +12,7 @@ namespace Motor.Inquiry.Application.Services
         IVehicleLookupCache vehicleLookup) : IInquiryPersistenceService
     {
 
-        public async Task SaveInquiryToDbAsync(
+        public async Task<InquiryLog> SaveInquiryToDbAsync(
             YaqeenCitizenResponseDto citizenDetails,
             YaqeenVehicleResponseDto vehicleDetails,
             CancellationToken cancellationToken)
@@ -20,13 +20,15 @@ namespace Motor.Inquiry.Application.Services
             var citizen = await UpsertCitizenAsync(citizenDetails, cancellationToken);
             var vehicle = await UpsertVehicleAsync(vehicleDetails, cancellationToken);
 
-            await UpsertInquiryLogAsync(citizen, vehicle, cancellationToken);
+            var inqueryLog = await UpsertInquiryLogAsync(citizen, vehicle, cancellationToken);
 
             if (logger.IsEnabled(LogLevel.Information))
                 logger.LogInformation("Inquiry data saved to the database for Citizen NationalId: {NationalId} and Vehicle SequenceNumber: {SequenceNumber}",
                     citizen.NationalId, vehicle.SequenceNumber);
 
             await inquiryLogRepository.SaveChangeAsync(cancellationToken);
+
+            return inqueryLog;
         }
 
         private async Task<Citizen> UpsertCitizenAsync(YaqeenCitizenResponseDto citizenDetails, CancellationToken cancellationToken)

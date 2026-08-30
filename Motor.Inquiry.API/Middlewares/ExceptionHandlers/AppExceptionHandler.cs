@@ -16,7 +16,7 @@ namespace Motor.Inquiry.API.Middlewares.ExceptionHandlers
                 return false;
             }
 
-            logger.LogWarning("Exception {exceptionType} occurred on path {path}",
+            logger.LogWarning("Exception Type: {exceptionType} occurred on path {path}",
                 exception.GetType().Name,httpContext.Request.Path);
 
             var statusCode = (int)appException.StatusCode;

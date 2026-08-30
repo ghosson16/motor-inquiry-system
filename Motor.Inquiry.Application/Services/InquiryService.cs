@@ -37,11 +37,12 @@ namespace Motor.Inquiry.Application.Services
                 if(logger.IsEnabled(LogLevel.Information))
                 logger.LogInformation("Valid inquiry record retrieved from the database for Citizen NationalId: {NationalId} and Vehicle SequenceNumber: {SequenceNumber}",
                     existingInquiry.NationalId, existingInquiry.SequenceNumber);
-                var vehicle = mapper.Map<InquiryResponseDto>(existingInquiry.Vehicle);
 
-                vehicle.Make = vehicleLookup.GetMakeName(existingInquiry.Vehicle.MakeId);
-                vehicle.Model = vehicleLookup.GetModelName(existingInquiry.Vehicle.MakeId);
-                return vehicle ?? throw new BadRequestException(localizer["FailedToProcessRequest"].Value);
+                var mappedInquiry = mapper.Map<InquiryResponseDto>(existingInquiry);
+
+                mappedInquiry.Vehicle.Make = vehicleLookup.GetMakeName(existingInquiry.Vehicle.MakeId);
+                mappedInquiry.Vehicle.Model = vehicleLookup.GetModelName(existingInquiry.Vehicle.MakeId);
+                return mappedInquiry ?? throw new BadRequestException(localizer["FailedToProcessRequest"].Value);
             }
 
             var yaqeenCitizenRequest = mapper.Map<YaqeenCitizenRequestDto>(inquiryRequest);
@@ -60,9 +61,9 @@ namespace Motor.Inquiry.Application.Services
 
             ValidateOwnership(localizer, citizenDetails, vehicleDetails);
 
-            await inquiryPersistenceService.SaveInquiryToDbAsync(citizenDetails!, vehicleDetails!, cancellationToken);
+            var inquiryLog = await inquiryPersistenceService.SaveInquiryToDbAsync(citizenDetails!, vehicleDetails!, cancellationToken);
 
-            var inquiryResponse = mapper.Map<InquiryResponseDto>(vehicleDetails);
+            var inquiryResponse = mapper.Map<InquiryResponseDto>(inquiryLog);
 
             return inquiryResponse ?? throw new BadRequestException(localizer["FailedToProcessRequest"].Value);
         }

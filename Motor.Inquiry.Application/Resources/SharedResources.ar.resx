@@ -187,7 +187,7 @@
     <value>لا يمكن أن يكون تاريخ الميلاد في المستقبل</value>
   </data>
   <data name="InquiryTypeExclusive" xml:space="preserve">
-    <value>يجب إدخال الرقم التسلسلي أو  بيانات اللوحة وليس كلاهما</value>
+    <value>يجب إدخال الرقم التسلسلي أو  بيانات اللوحة </value>
   </data>
   <data name="PlateLettersRequired" xml:space="preserve">
     <value>أحرف اللوحة مطلوب</value>

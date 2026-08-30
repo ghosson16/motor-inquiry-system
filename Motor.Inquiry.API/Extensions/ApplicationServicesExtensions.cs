@@ -35,6 +35,7 @@ namespace Motor.Inquiry.API.Extensions
             services.AddSingleton<IVehicleLookupCache, VehicleLookupCache>();
 
             services.AddTransient<HttpLoggingHandler>();
+
             services.AddScoped<IInquiryService, InquiryService>();
             services.AddScoped<IYaqeenCacheService, YaqeenCacheService>();
             services.AddScoped<IInquiryPersistenceService, InquiryPersistenceService>();

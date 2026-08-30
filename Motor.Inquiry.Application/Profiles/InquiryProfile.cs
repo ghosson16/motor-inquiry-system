@@ -12,21 +12,19 @@ namespace Motor.Inquiry.Application.Profiles
             CreateMap<InquiryRequestDto, YaqeenCitizenRequestDto>();
 
             CreateMap<YaqeenCitizenResponseDto, Citizen>();
-
+            CreateMap<YaqeenAddressResponseDto, Address>();
             CreateMap<YaqeenVehicleResponseDto, Vehicle>()
                 .ForMember(dest => dest.Make, opt => opt.Ignore())
                 .ForMember(dest => dest.Model, opt => opt.Ignore());
 
-            CreateMap<YaqeenAddressResponseDto, Address>();
-
-            CreateMap<YaqeenVehicleResponseDto, InquiryResponseDto>();
-            CreateMap<Vehicle, InquiryResponseDto>();
-
-
-
+            CreateMap<Citizen, CitizenDto>();
+            CreateMap<Address, AddressDto>();
+            CreateMap<Vehicle, VehicleDto>();
 
             CreateMap<InquiryLog, InquiryResponseDto>()
-                .IncludeMembers(src => src.Vehicle);
+                .ForMember(dest => dest.Citizen, Opt => Opt.MapFrom(src => src.Citizen))
+                .ForMember(dest => dest.Addresses, Opt => Opt.MapFrom(src => src.Citizen.Addresses))
+                .ForMember(dest => dest.Vehicle, Opt => Opt.MapFrom(src => src.Vehicle));
         }
     }
 }
