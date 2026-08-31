@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Motor.Inquiry.Application.DTOs
+﻿namespace Motor.Inquiry.Application.DTOs
 {
     /// <summary>
     /// Repesents the request data required to perform a motor inquiry.

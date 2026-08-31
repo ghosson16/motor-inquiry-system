@@ -14,8 +14,11 @@ namespace Motor.Inquiry.API.Extensions
                 .AddUrlGroup(
                 new Uri($"{yaqeenOptions.BaseUrl}/health"),
                 name: "yaqeen-gateway")
-                .AddProcessAllocatedMemoryHealthCheck(maximumMegabytesAllocated: 1000, name: "process-memory");
-            
+                .AddProcessAllocatedMemoryHealthCheck(maximumMegabytesAllocated: 1000, name: "process-memory")
+                .AddSqlServer(
+                connectionString: configuration.GetConnectionString("DefaultConnection")!,
+                name: "sql-database");
+
             return services;
         }
 
