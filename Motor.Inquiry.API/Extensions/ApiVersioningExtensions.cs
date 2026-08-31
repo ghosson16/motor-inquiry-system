@@ -1,4 +1,5 @@
 ﻿using Asp.Versioning;
+using Asp.Versioning.ApiExplorer;
 using Motor.Inquiry.API.Options;
 
 
@@ -24,6 +25,22 @@ namespace Motor.Inquiry.API.Extensions
             services.AddSwaggerGen();
 
             return services;
+        }
+
+        public static IApplicationBuilder UseCustomApiVersioning(this IApplicationBuilder app)
+        {
+            app.UseSwagger();
+            app.UseSwaggerUI(options =>
+            {
+                var provider = app.ApplicationServices.GetRequiredService<IApiVersionDescriptionProvider>();
+                foreach (var description in provider.ApiVersionDescriptions)
+                {
+                    options.SwaggerEndpoint($"/swagger/{description.GroupName}/swagger.json", description.GroupName.ToUpperInvariant());
+                }
+
+                options.RoutePrefix = string.Empty;
+            });
+            return app;
         }
     }
 }
