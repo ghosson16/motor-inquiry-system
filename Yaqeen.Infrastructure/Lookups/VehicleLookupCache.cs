@@ -27,7 +27,7 @@ namespace Yaqeen.Infrastructure.Lookups
 
         public string GetMakeName(int makeId) =>
             _makeLookup.TryGetValue(makeId, out var name) ? name : string.Empty;
-        
+
         public string GetModelName(int modelId) =>
             _modelLookup.TryGetValue(modelId, out var name) ? name : string.Empty;
     }

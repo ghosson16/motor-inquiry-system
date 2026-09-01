@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using Motor.Inquiry.Application.Common.Models;
 using Motor.Inquiry.Application.Exceptions;
@@ -17,7 +16,7 @@ namespace Motor.Inquiry.API.Middlewares.ExceptionHandlers
             }
 
             logger.LogWarning("Exception Type: {exceptionType} occurred on path {path}",
-                exception.GetType().Name,httpContext.Request.Path);
+                exception.GetType().Name, httpContext.Request.Path);
 
             var statusCode = (int)appException.StatusCode;
             httpContext.Response.StatusCode = statusCode;

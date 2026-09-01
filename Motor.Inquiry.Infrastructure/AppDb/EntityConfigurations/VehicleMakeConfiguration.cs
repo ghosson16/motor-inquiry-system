@@ -10,7 +10,7 @@ namespace Motor.Inquiry.Infrastructure.AppDb.EntityConfigurations
         {
             builder.HasKey(vm => vm.Id);
             builder.Property(vm => vm.Id)
-                .UseIdentityColumn(1,1);
+                .UseIdentityColumn(1, 1);
 
             builder.Property(vm => vm.Name)
                 .IsRequired()

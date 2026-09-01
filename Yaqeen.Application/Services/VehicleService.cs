@@ -5,7 +5,6 @@ using Yaqeen.Application.DTOs.Vehicle;
 using Yaqeen.Application.Exceptions;
 using Yaqeen.Application.Resources;
 using Yaqeen.Application.ServiceContracts;
-using Yaqeen.Domain.Entities;
 using Yaqeen.Domain.RepositoryContracts;
 
 namespace Yaqeen.Application.Services
@@ -23,7 +22,7 @@ namespace Yaqeen.Application.Services
                 throw new FluentValidation.ValidationException(validationResult.Errors);
             }
 
-            var vehicle = await vehicleRepository.GetByPlateAsync(plateRequest.PlateNumbers, plateRequest.PlateLetters , cancellationToken) ?? throw new NotFoundException(localizer["VehicleNotFoundByPlate"].Value);
+            var vehicle = await vehicleRepository.GetByPlateAsync(plateRequest.PlateNumbers, plateRequest.PlateLetters, cancellationToken) ?? throw new NotFoundException(localizer["VehicleNotFoundByPlate"].Value);
             var vehicleResponse = mapper.Map<VehicleResponseDto>(vehicle) ?? throw new BadRequestException(localizer["FailedToProcessRequest"].Value);
 
             vehicleResponse.Make = vehicleLookup.GetMakeName(vehicle.MakeId);
@@ -41,10 +40,10 @@ namespace Yaqeen.Application.Services
                 throw new FluentValidation.ValidationException(validationResult.Errors);
             }
 
-            var vehicle = await vehicleRepository.GetBySequenceNumberAsync(sequenceNumberRequest.SequenceNumber, cancellationToken) 
+            var vehicle = await vehicleRepository.GetBySequenceNumberAsync(sequenceNumberRequest.SequenceNumber, cancellationToken)
                 ?? throw new NotFoundException(localizer["VehicleNotFoundBySequence"].Value);
 
-            var vehicleResponse = mapper.Map<VehicleResponseDto>(vehicle) 
+            var vehicleResponse = mapper.Map<VehicleResponseDto>(vehicle)
                 ?? throw new BadRequestException(localizer["FailedToProcessRequest"].Value);
 
             vehicleResponse.Make = vehicleLookup.GetMakeName(vehicle.MakeId);

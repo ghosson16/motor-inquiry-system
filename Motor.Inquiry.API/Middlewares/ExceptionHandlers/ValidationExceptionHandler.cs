@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using Motor.Inquiry.Application.Common.Models;
 using Motor.Inquiry.Application.Resources;

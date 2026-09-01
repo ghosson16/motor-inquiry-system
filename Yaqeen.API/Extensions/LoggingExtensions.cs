@@ -1,6 +1,6 @@
 ﻿using Serilog;
 using Serilog.Events;
-using Yaqeen.Infrastructure.logger;
+using Yaqeen.API.Middlewares.logging;
 
 namespace Yaqeen.API.Extensions
 {

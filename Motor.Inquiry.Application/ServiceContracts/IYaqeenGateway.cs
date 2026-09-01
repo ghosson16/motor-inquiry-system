@@ -1,5 +1,4 @@
-﻿using Motor.Inquiry.Application.DTOs;
-using Motor.Inquiry.Application.DTOs.External;
+﻿using Motor.Inquiry.Application.DTOs.External;
 
 namespace Motor.Inquiry.Application.ServiceContracts
 {
@@ -8,7 +7,7 @@ namespace Motor.Inquiry.Application.ServiceContracts
         Task<YaqeenCitizenResponseDto> GetCitizenDetailsAsync(YaqeenCitizenRequestDto yaqeenCitizenRequest, CancellationToken cancellationToken);
         Task<List<YaqeenAddressResponseDto>> GetAddressesAsync(string nationalId, CancellationToken cancellationToken);
         Task<YaqeenVehicleResponseDto> GetVehicleDetailsBySequenceNumberAsync(string sequenceNumber, CancellationToken cancellationToken);
-        Task<YaqeenVehicleResponseDto> GetVehicleDetailsByPlateAsync(string plateNumbers,string plateLetters, CancellationToken cancellationToken);
+        Task<YaqeenVehicleResponseDto> GetVehicleDetailsByPlateAsync(string plateNumbers, string plateLetters, CancellationToken cancellationToken);
 
     }
 }

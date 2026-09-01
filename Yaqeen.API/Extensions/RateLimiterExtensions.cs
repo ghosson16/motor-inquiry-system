@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.RateLimiting;
+﻿using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Localization;
 using Yaqeen.API.Options;
 using Yaqeen.Application.Common.Models;
@@ -9,7 +8,7 @@ namespace Yaqeen.API.Extensions
 {
     public static class RateLimiterExtensions
     {
-        public static IServiceCollection AddCustomRateLimiter(this IServiceCollection services, IConfiguration configuration) 
+        public static IServiceCollection AddCustomRateLimiter(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddRateLimiter(options =>
             {

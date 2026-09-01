@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Yaqeen.Domain.Entities;
 using Yaqeen.Domain.Enums;
 
-namespace Yaqeen.Infrastructure.ApplicationDb.EntityConfigurations
+namespace Yaqeen.Infrastructure.AppDb.EntityConfigurations
 {
     public class CitizenConfiguration : IEntityTypeConfiguration<Citizen>
     {

@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Motor.Inquiry.Domain.Entities;
-using Motor.Inquiry.Domain.Enums;
 
 
 namespace Motor.Inquiry.Infrastructure.AppDb.EntityConfigurations

@@ -57,10 +57,10 @@ namespace Motor.Inquiry.Application.Services
         {
             var mappedVehicle = mapper.Map<Vehicle>(vehicleDetails);
 
-            if(!string.IsNullOrEmpty(vehicleDetails.Make) && !string.IsNullOrEmpty(vehicleDetails.Model))
+            if (!string.IsNullOrEmpty(vehicleDetails.Make) && !string.IsNullOrEmpty(vehicleDetails.Model))
             {
                 var makeId = vehicleLookup.GetOrCreateMakeId(vehicleDetails.Make);
-                var modelId =  vehicleLookup.GetOrCreateModelId(vehicleDetails.Model, makeId);
+                var modelId = vehicleLookup.GetOrCreateModelId(vehicleDetails.Model, makeId);
 
                 mappedVehicle.MakeId = makeId;
                 mappedVehicle.ModelId = modelId;

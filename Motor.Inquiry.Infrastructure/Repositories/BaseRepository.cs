@@ -21,7 +21,7 @@ namespace Motor.Inquiry.Infrastructure.Repositories
         {
             var existingEntity = await getExistingFunc();
 
-            if(existingEntity is null)
+            if (existingEntity is null)
             {
                 await _dbSet.AddAsync(entityToMap, cancellationToken);
                 return entityToMap;

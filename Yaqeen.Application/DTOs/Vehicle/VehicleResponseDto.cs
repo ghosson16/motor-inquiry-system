@@ -7,7 +7,7 @@
     {
         public string SequenceNumber { get; set; } = string.Empty;
         public string PlateNumbers { get; set; } = string.Empty;
-        public string PlateLetters { get; set; } = string.Empty; 
+        public string PlateLetters { get; set; } = string.Empty;
         public string Make { get; set; } = string.Empty;
         public string Model { get; set; } = string.Empty;
         public int ModelYear { get; set; }

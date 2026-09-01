@@ -32,11 +32,11 @@ namespace Motor.Inquiry.Application.Services
             var existingInquiry = await inquiryLogRepository.GetRecentInquiryAsync(inquiryRequest.NationalId, inquiryRequest.SequenceNumber,
                 inquiryRequest.PlateNumbers, inquiryRequest.PlateLetters, cancellationToken);
 
-            if (existingInquiry is not null && existingInquiry.CreatedDate >= DateTime.UtcNow.AddDays(- _inquiryOptions.LogRetentionDays))
+            if (existingInquiry is not null && existingInquiry.CreatedDate >= DateTime.UtcNow.AddDays(-_inquiryOptions.LogRetentionDays))
             {
-                if(logger.IsEnabled(LogLevel.Information))
-                logger.LogInformation("Valid inquiry record retrieved from the database for Citizen NationalId: {NationalId} and Vehicle SequenceNumber: {SequenceNumber}",
-                    existingInquiry.NationalId, existingInquiry.SequenceNumber);
+                if (logger.IsEnabled(LogLevel.Information))
+                    logger.LogInformation("Valid inquiry record retrieved from the database for Citizen NationalId: {NationalId} and Vehicle SequenceNumber: {SequenceNumber}",
+                        existingInquiry.NationalId, existingInquiry.SequenceNumber);
 
                 var mappedInquiry = mapper.Map<InquiryResponseDto>(existingInquiry);
 

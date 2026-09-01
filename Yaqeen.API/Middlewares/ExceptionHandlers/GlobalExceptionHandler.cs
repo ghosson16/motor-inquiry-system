@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using Yaqeen.Application.Common.Models;
 using Yaqeen.Application.Resources;
@@ -8,7 +7,7 @@ namespace Yaqeen.API.Middlewares.ExceptionHandlers
 {
     public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger, IHostEnvironment hostEnvironment) : IExceptionHandler
     {
-       
+
         public async ValueTask<bool> TryHandleAsync(
             HttpContext httpContext,
             Exception exception,

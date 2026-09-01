@@ -1,4 +1,3 @@
-using Asp.Versioning.ApiExplorer;
 using Yaqeen.API.Extensions;
 using Yaqeen.API.Middlewares.Correlation;
 using Yaqeen.API.Middlewares.logging;
@@ -21,18 +20,9 @@ builder.Services.AddCustomLocalization();
 
 var app = builder.Build();
 
-app.Use(async (context, next) =>
-{
-    context.Response.Headers.Append("X-Content-Type-Options", "nosniff");
-    context.Response.Headers.Append("X-Frame-Options", "DENY");
+app.UseSecurityHeaders();
 
-    context.Response.Headers.Remove("x-powered-by");
-    context.Response.Headers.Remove("x-aspnet-version");
-
-    await next();
-});
-
-using(var scope = app.Services.CreateScope())
+using (var scope = app.Services.CreateScope())
 {
     var vehicleLookupCache = scope.ServiceProvider.GetRequiredService<IVehicleLookupCache>();
     await vehicleLookupCache.InitializeAsync();

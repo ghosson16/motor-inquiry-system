@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Yaqeen.Domain.Entities;
 
-namespace Yaqeen.Infrastructure.ApplicationDb.EntityConfigurations
+namespace Yaqeen.Infrastructure.AppDb.EntityConfigurations
 {
     public class VehicleConfiguration : IEntityTypeConfiguration<Vehicle>
     {

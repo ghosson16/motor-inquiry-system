@@ -7,7 +7,7 @@ namespace Yaqeen.Infrastructure.Repositories
 {
     public class CitizenRepository(AppDbContext db) : ICitizenRepository
     {
-       
+
         public async Task<Citizen?> GetByNationalIdAndBirthDateAsync(string nationalId, DateOnly dateOfBirth, CancellationToken cancellationToken)
         {
             return await db.Citizens

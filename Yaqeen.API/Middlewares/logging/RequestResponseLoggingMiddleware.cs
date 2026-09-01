@@ -8,19 +8,19 @@
             var path = context.Request.Path.Value;
 
             bool isStaticOrSwagger = path != null && (
-                path.StartsWith("/swagger") || 
-                path.EndsWith(".html") || 
+                path.StartsWith("/swagger") ||
+                path.EndsWith(".html") ||
                 path.EndsWith(".js") ||
-                path.EndsWith(".css") || 
-                path.EndsWith(".png") || 
+                path.EndsWith(".css") ||
+                path.EndsWith(".png") ||
                 path.EndsWith(".ico"));
-                
+
 
             if (!isStaticOrSwagger)
             {
                 if (logger.IsEnabled(LogLevel.Information))
                 {
-                    logger.LogInformation("Incoming request: {Method} {Path}", 
+                    logger.LogInformation("Incoming request: {Method} {Path}",
                         context.Request.Method,
                         context.Request.Path);
                 }

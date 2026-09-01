@@ -1,8 +1,6 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using Motor.Inquiry.Application.Common.Models;
-using Motor.Inquiry.Application.Exceptions;
 using Motor.Inquiry.Application.Resources;
 
 namespace Motor.Inquiry.API.Middlewares.ExceptionHandlers
@@ -26,7 +24,7 @@ namespace Motor.Inquiry.API.Middlewares.ExceptionHandlers
 
             var response = ApiResponse<object>.FailureResponse(
                 error: hostEnvironment.IsDevelopment() ? exception.Message : localizer["UnhandledServerError"].Value,
-                message: localizer["InternalServerError"].Value); 
+                message: localizer["InternalServerError"].Value);
 
             await httpContext.Response.WriteAsJsonAsync(response, cancellationToken);
 

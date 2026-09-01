@@ -2,7 +2,7 @@
 using Serilog.Events;
 using System.Text.RegularExpressions;
 
-namespace Yaqeen.Infrastructure.logger
+namespace Yaqeen.API.Middlewares.logging
 {
     public partial class SensitiveDataMaskingEnricher : ILogEventEnricher
     {

@@ -10,7 +10,7 @@ namespace Yaqeen.API.Extensions
                 .AddSqlServer(
                 connectionString: configuration.GetConnectionString("DefaultConnection")!,
                 name: "sql-database");
-                           
+
             return services;
         }
 

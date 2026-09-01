@@ -16,7 +16,7 @@
         /// Citizen date of birth.
         /// </summary>
         /// <example>2008-11-04</example>
-        public DateOnly DateOfBirth { get; set; } 
+        public DateOnly DateOfBirth { get; set; }
 
     }
 }
