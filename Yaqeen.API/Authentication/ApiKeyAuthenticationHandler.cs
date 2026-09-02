@@ -2,12 +2,11 @@
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using System.Security.Claims;
-using System.Security.Cryptography;
-using System.Text;
 using System.Text.Encodings.Web;
 using Yaqeen.API.Options;
 using Yaqeen.Application.Common.Models;
 using Yaqeen.Application.Resources;
+using Yaqeen.Application.ServiceContracts;
 
 namespace Yaqeen.API.Authentication
 {
@@ -15,43 +14,40 @@ namespace Yaqeen.API.Authentication
     IOptionsMonitor<ApiKeyAuthenticationOptions> options,
     ILoggerFactory logger,
     UrlEncoder encoder,
-    IConfiguration configuration) : AuthenticationHandler<ApiKeyAuthenticationOptions>(options, logger, encoder)
+    IApiKeyService apiKeyService) : AuthenticationHandler<ApiKeyAuthenticationOptions>(options, logger, encoder)
     {
-        protected override Task<AuthenticateResult> HandleAuthenticateAsync()
+        protected override async Task<AuthenticateResult> HandleAuthenticateAsync()
         {
             if (!Request.Headers.TryGetValue(
                 ApiKeyAuthenticationOptions.HeaderName, out var providedKey))
             {
-                return Task.FromResult(AuthenticateResult.NoResult());
+                return await Task.FromResult(AuthenticateResult.NoResult());
             }
 
-            var expectedKey = configuration["ApiKey:Value"];
-            if (string.IsNullOrEmpty(expectedKey))
+            var key = providedKey.ToString();
+            var result = await apiKeyService.ValidateAsync(key);
+
+            if (!result.IsValid)
             {
-                return Task.FromResult(
-                    AuthenticateResult.Fail("API key is not configured on the server."));
+                Logger.LogWarning(
+                 "API key authentication failed for prefix {Prefix}: {Reason}",
+                 result.Prefix ?? "(none)", result.Reason);
+                return AuthenticateResult.Fail(result.Reason ?? "Invalid API key.");
             }
 
-            var providedBytes = Encoding.UTF8.GetBytes(providedKey.ToString());
-            var expectedBytes = Encoding.UTF8.GetBytes(expectedKey);
-
-            if (providedBytes.Length != expectedBytes.Length ||
-                !CryptographicOperations.FixedTimeEquals(providedBytes, expectedBytes))
-            {
-                return Task.FromResult(AuthenticateResult.Fail("Invalid API key."));
-            }
-
-            var claims = new[]
-            {
-            new Claim(ClaimTypes.Name, "static-client"),
-            new Claim("client_id", "static-client")
-            };
+            var claims = new List<Claim>
+        {
+            new(ClaimTypes.NameIdentifier, result.KeyId!.Value.ToString()),
+            new(ClaimTypes.Name, result.Name!),
+            new("client_id", result.OwnerId!),
+            new("api_key_prefix", result.Prefix!)
+        };
 
             var identity = new ClaimsIdentity(claims, Scheme.Name);
             var principal = new ClaimsPrincipal(identity);
             var ticket = new AuthenticationTicket(principal, Scheme.Name);
 
-            return Task.FromResult(AuthenticateResult.Success(ticket));
+            return AuthenticateResult.Success(ticket);
         }
 
 

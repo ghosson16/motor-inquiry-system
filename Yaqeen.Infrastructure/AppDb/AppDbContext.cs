@@ -5,7 +5,7 @@ namespace Yaqeen.Infrastructure.AppDb
 {
     public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
     {
-
+        public DbSet<ApiKey> ApiKeys => Set<ApiKey>();
         public DbSet<Citizen> Citizens => Set<Citizen>();
         public DbSet<Address> Addresses => Set<Address>();
 

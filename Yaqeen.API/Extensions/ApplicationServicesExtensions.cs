@@ -38,10 +38,13 @@ namespace Yaqeen.API.Extensions
             services.AddSingleton<IVehicleLookupCache, VehicleLookupCache>();
 
             services.AddScoped<ICitizenService, CitizenService>();
-            services.AddScoped<IVehicleService, VehicleService>();
-
             services.AddScoped<ICitizenRepository, CitizenRepository>();
+
+            services.AddScoped<IVehicleService, VehicleService>();
             services.AddScoped<IVehicleRepository, VehicleRepository>();
+
+            services.AddScoped<IApiKeyService, ApiKeyService>();
+            services.AddScoped<IApiKeyRepository, ApiKeyRepository>();
 
             services.AddValidatorsFromAssembly(typeof(CitizenRequestDtoValidator).Assembly);
             services.AddAutoMapper(cfg => cfg.AddMaps(typeof(CitizenProfile)));
