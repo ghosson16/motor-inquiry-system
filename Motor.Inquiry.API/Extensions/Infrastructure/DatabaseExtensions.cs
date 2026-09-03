@@ -2,7 +2,7 @@
 using Motor.Inquiry.API.Options;
 using Motor.Inquiry.Infrastructure.AppDb;
 
-namespace Motor.Inquiry.API.Extensions
+namespace Motor.Inquiry.API.Extensions.Infrastructure
 {
     public static class DatabaseExtensions
     {

@@ -1,4 +1,7 @@
 using Yaqeen.API.Extensions;
+using Yaqeen.API.Extensions.Infrastructure;
+using Yaqeen.API.Extensions.OpenApi;
+using Yaqeen.API.Extensions.Security;
 using Yaqeen.API.Middlewares.Correlation;
 using Yaqeen.API.Middlewares.logging;
 using Yaqeen.Application.ServiceContracts;

@@ -2,7 +2,7 @@
 using Yaqeen.API.Options;
 using Yaqeen.Infrastructure.AppDb;
 
-namespace Yaqeen.API.Extensions
+namespace Yaqeen.API.Extensions.Infrastructure
 {
     public static class DatabaseExtensions
     {

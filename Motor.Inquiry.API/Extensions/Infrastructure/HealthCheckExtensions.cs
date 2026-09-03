@@ -1,12 +1,20 @@
 ﻿using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Motor.Inquiry.API.Options;
 
-namespace Yaqeen.API.Extensions
+namespace Motor.Inquiry.API.Extensions.Infrastructure
 {
     public static class HealthCheckExtensions
     {
         public static IServiceCollection AddCustomHealthChecks(this IServiceCollection services, IConfiguration configuration)
         {
+            var yaqeenOptions = configuration.GetSection(YaqeenOptions.SectionName).Get<YaqeenOptions>()
+                ?? new YaqeenOptions();
+
             services.AddHealthChecks()
+                .AddUrlGroup(
+                new Uri($"{yaqeenOptions.BaseUrl}/health"),
+                name: "yaqeen-gateway")
+                .AddProcessAllocatedMemoryHealthCheck(maximumMegabytesAllocated: 1000, name: "process-memory")
                 .AddSqlServer(
                 connectionString: configuration.GetConnectionString("DefaultConnection")!,
                 name: "sql-database");

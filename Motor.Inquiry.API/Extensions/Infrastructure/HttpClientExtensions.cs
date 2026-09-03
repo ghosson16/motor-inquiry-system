@@ -7,7 +7,7 @@ using Polly.Contrib.WaitAndRetry;
 using Polly.Extensions.Http;
 using Polly.Retry;
 
-namespace Motor.Inquiry.API.Extensions
+namespace Motor.Inquiry.API.Extensions.Infrastructure
 {
     public static class HttpClientExtensions
     {

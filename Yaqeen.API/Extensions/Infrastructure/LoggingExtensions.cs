@@ -1,8 +1,9 @@
-﻿using Serilog;
+﻿using Microsoft.Extensions.Options;
+using Serilog;
 using Serilog.Events;
 using Yaqeen.API.Middlewares.logging;
 
-namespace Yaqeen.API.Extensions
+namespace Yaqeen.API.Extensions.Infrastructure
 {
     public static class LoggingExtensions
     {
@@ -22,9 +23,9 @@ namespace Yaqeen.API.Extensions
 
         public static IApplicationBuilder UseCustomSerilog(this IApplicationBuilder app)
         {
-            app.UseSerilogRequestLogging(option =>
+            app.UseSerilogRequestLogging(options =>
             {
-                option.GetLevel = (HttpContext, elapsed, ex) =>
+                options.GetLevel = (HttpContext, elapsed, ex) =>
                 {
                     var path = HttpContext.Request.Path.Value;
                     bool isStaticOrSwagger = path != null && (
@@ -52,6 +53,15 @@ namespace Yaqeen.API.Extensions
                     }
 
                     return LogEventLevel.Information;
+                };
+
+                options.EnrichDiagnosticContext = (ctx, http) =>
+                {
+                    if (http.User.Identity?.IsAuthenticated == true)
+                    {
+                        ctx.Set("ApiKeyPrefix", http.User.FindFirst("api_key_prefix")?.Value);
+                        ctx.Set("ClientId", http.User.FindFirst("client_id")?.Value);
+                    }
                 };
             });
 

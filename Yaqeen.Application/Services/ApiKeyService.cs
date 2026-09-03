@@ -1,14 +1,20 @@
-﻿using System.Security.Cryptography;
+﻿using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+using System.Security.Cryptography;
 using System.Text;
 using Yaqeen.Application.DTOs.ApiKey;
+using Yaqeen.Application.Options;
 using Yaqeen.Application.ServiceContracts;
 using Yaqeen.Domain.Entities;
 using Yaqeen.Domain.RepositoryContracts;
 
 namespace Yaqeen.Application.Services
 {
-    public class ApiKeyService(IApiKeyRepository apiKeyRepository) : IApiKeyService
+    public class ApiKeyService(IApiKeyRepository apiKeyRepository, IMemoryCache cache, ILogger<ApiKeyService> logger, IOptions<CacheOptions> cacheOptions) : IApiKeyService
     {
+        private readonly CacheOptions _cacheOptions = cacheOptions.Value;
+
         public async Task<IssueApiKeyResponseDto> IssueApiKeyAsync(IssueApiKeyRequestDto issueApiKeyRequest, CancellationToken cancellationToken = default)
         {
             var plaintext = GenerateApiKey("yq_live_");
@@ -41,13 +47,20 @@ namespace Yaqeen.Application.Services
             if (string.IsNullOrWhiteSpace(plaintextKey)) return ApiKeyValidationResult.Invalid("API key is empty.");
 
             var prefix = plaintextKey.Length >= 12 ? plaintextKey[..12] : plaintextKey;
-
             var hashedKey = Hash(plaintextKey);
-            var key = await apiKeyRepository.GetByKeyHashAsync(hashedKey, cancellationToken);
 
-            if (key is null) return ApiKeyValidationResult.Invalid("API key not found.", prefix);
+            var chacheKey = $"api_key_{hashedKey[..12]}";
+            var chachedEntity = await GetOrCreateCachedAsync(chacheKey, () => apiKeyRepository.GetByKeyHashAsync(hashedKey, cancellationToken));
 
-            return ApiKeyValidationResult.Valid(key.Id, key.ClientName, key.ClientId, prefix);
+
+            if (chachedEntity is null) return ApiKeyValidationResult.Invalid("API key not found.", prefix);
+
+            if (!chachedEntity.IsActive) return ApiKeyValidationResult.Invalid("API key is inactive.", prefix);
+
+            if (chachedEntity.ExpiresAt.HasValue && chachedEntity.ExpiresAt.Value <= DateTime.UtcNow)
+                return ApiKeyValidationResult.Invalid("API key has expired.", prefix);
+
+            return ApiKeyValidationResult.Valid(chachedEntity.Id, chachedEntity.ClientName, chachedEntity.ClientId, prefix);
         }
 
         private static string Hash(string plaintextKey)
@@ -66,6 +79,22 @@ namespace Yaqeen.Application.Services
                 .Replace('/', '_')
                 .TrimEnd('=');
             return $"{prefix}{secret}";
+        }
+
+        private async Task<T?> GetOrCreateCachedAsync<T>(string cacheKey, Func<Task<T>> factory)
+        {
+            return await cache.GetOrCreateAsync(cacheKey, async entry =>
+            {
+                entry.SetSlidingExpiration(TimeSpan.FromSeconds(_cacheOptions.SlidingExpirationInSeconds))
+                     .SetAbsoluteExpiration(TimeSpan.FromMinutes(_cacheOptions.AbsoluteExpirationInMinutes));
+
+                if (logger.IsEnabled(LogLevel.Information))
+                {
+                    logger.LogInformation("Cache miss for key: {CacheKey}. Fetching from database.", cacheKey);
+                }
+
+                return await factory();
+            });
         }
     }
 }

@@ -4,7 +4,7 @@ using Motor.Inquiry.API.Options;
 using Motor.Inquiry.Application.Common.Models;
 using Motor.Inquiry.Application.Resources;
 
-namespace Motor.Inquiry.API.Extensions
+namespace Motor.Inquiry.API.Extensions.Security
 {
     public static class RateLimiterExtensions
     {

@@ -1,9 +1,8 @@
 ﻿using Asp.Versioning;
 using Asp.Versioning.ApiExplorer;
-using Yaqeen.API.Options;
 
 
-namespace Yaqeen.API.Extensions
+namespace Motor.Inquiry.API.Extensions.OpenApi
 {
     public static class ApiVersioningExtensions
     {
@@ -21,25 +20,25 @@ namespace Yaqeen.API.Extensions
                     options.SubstituteApiVersionInUrl = true;
                 });
 
-            services.ConfigureOptions<ConfigureSwaggerOptions>();
-            services.AddSwaggerGen();
+            services.AddOpenApi();
 
             return services;
         }
 
-        public static IApplicationBuilder UseCustomApiVersioning(this IApplicationBuilder app)
+        public static WebApplication UseCustomApiVersioning(this WebApplication app)
         {
-            app.UseSwagger();
+            app.MapOpenApi();
             app.UseSwaggerUI(options =>
             {
-                var provider = app.ApplicationServices.GetRequiredService<IApiVersionDescriptionProvider>();
+                var provider = app.Services.GetRequiredService<IApiVersionDescriptionProvider>();
                 foreach (var description in provider.ApiVersionDescriptions)
                 {
-                    options.SwaggerEndpoint($"/swagger/{description.GroupName}/swagger.json", description.GroupName.ToUpperInvariant());
+                    options.SwaggerEndpoint($"/openapi/{description.GroupName}.json", description.GroupName.ToUpperInvariant());
                 }
 
                 options.RoutePrefix = string.Empty;
             });
+
             return app;
         }
     }

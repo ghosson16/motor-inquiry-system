@@ -2,7 +2,7 @@
 using Serilog;
 using Serilog.Events;
 
-namespace Motor.Inquiry.API.Extensions
+namespace Motor.Inquiry.API.Extensions.Infrastructure
 {
     public static class LoggingExtensions
     {

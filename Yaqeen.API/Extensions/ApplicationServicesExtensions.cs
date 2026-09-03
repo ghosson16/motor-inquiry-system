@@ -35,6 +35,8 @@ namespace Yaqeen.API.Extensions
                     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
                 });
 
+            services.AddMemoryCache();
+
             services.AddSingleton<IVehicleLookupCache, VehicleLookupCache>();
 
             services.AddScoped<ICitizenService, CitizenService>();

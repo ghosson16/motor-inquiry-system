@@ -4,7 +4,7 @@ using Yaqeen.API.Options;
 using Yaqeen.Application.Common.Models;
 using Yaqeen.Application.Resources;
 
-namespace Yaqeen.API.Extensions
+namespace Yaqeen.API.Extensions.Security
 {
     public static class RateLimiterExtensions
     {

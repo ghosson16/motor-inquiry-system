@@ -1,4 +1,4 @@
-﻿namespace Yaqeen.API.Extensions
+﻿namespace Yaqeen.API.Extensions.Security
 {
     public static class SecurityHeadersExtensions
     {

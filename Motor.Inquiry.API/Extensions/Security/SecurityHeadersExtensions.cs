@@ -1,4 +1,4 @@
-﻿namespace Motor.Inquiry.API.Extensions
+﻿namespace Motor.Inquiry.API.Extensions.Security
 {
     public static class SecurityHeadersExtensions
     {

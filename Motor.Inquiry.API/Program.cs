@@ -1,4 +1,7 @@
 using Motor.Inquiry.API.Extensions;
+using Motor.Inquiry.API.Extensions.Infrastructure;
+using Motor.Inquiry.API.Extensions.OpenApi;
+using Motor.Inquiry.API.Extensions.Security;
 using Motor.Inquiry.API.Middlewares.Correlation;
 using Motor.Inquiry.API.Middlewares.Logging;
 using Motor.Inquiry.Application.ServiceContracts;
