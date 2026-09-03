@@ -133,7 +133,7 @@
     <value>الطلب غير صحيح</value>
   </data>
   <data name="UnauthorizedAccess" xml:space="preserve">
-    <value>مطلوب مفتاح وصول صالح</value>
+    <value>لا تملك صلاحية الوصول</value>
   </data>
   <data name="ExternalServiceError" xml:space="preserve">
     <value>حدث خطأ اثناء الاتصال</value>

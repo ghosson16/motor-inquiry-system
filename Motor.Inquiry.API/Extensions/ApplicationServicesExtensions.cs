@@ -21,12 +21,9 @@ namespace Motor.Inquiry.API.Extensions
             services.AddExceptionHandler<AppExceptionHandler>();
             services.AddExceptionHandler<GlobalExceptionHandler>();
 
-            services.AddProblemDetails();
-
             services.AddControllers();
 
             services.AddMemoryCache();
-
 
             services.Configure<CacheOptions>(configuration.GetSection(CacheOptions.SectionName));
             services.Configure<YaqeenEndpointOptions>(configuration.GetSection(YaqeenEndpointOptions.SectionName));

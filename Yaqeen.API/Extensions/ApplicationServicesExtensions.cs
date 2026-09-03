@@ -22,8 +22,6 @@ namespace Yaqeen.API.Extensions
             services.AddExceptionHandler<AppExceptionHandler>();
             services.AddExceptionHandler<GlobalExceptionHandler>();
 
-            services.AddProblemDetails();
-
             services.AddAuthentication(ApiKeyAuthenticationOptions.DefaultScheme)
                 .AddScheme<ApiKeyAuthenticationOptions, ApiKeyAuthenticationHandler>(
                 ApiKeyAuthenticationOptions.DefaultScheme, _ => { });
