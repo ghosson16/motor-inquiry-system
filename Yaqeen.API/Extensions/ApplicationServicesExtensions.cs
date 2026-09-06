@@ -27,6 +27,8 @@ namespace Yaqeen.API.Extensions
                 ApiKeyAuthenticationOptions.DefaultScheme, _ => { });
             services.AddAuthorization();
 
+            services.AddProblemDetails();
+
             services.AddControllers()
                 .AddJsonOptions(options =>
                 {

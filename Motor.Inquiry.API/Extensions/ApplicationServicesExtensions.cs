@@ -21,6 +21,8 @@ namespace Motor.Inquiry.API.Extensions
             services.AddExceptionHandler<AppExceptionHandler>();
             services.AddExceptionHandler<GlobalExceptionHandler>();
 
+            services.AddProblemDetails();
+
             services.AddControllers();
 
             services.AddMemoryCache();
