@@ -159,6 +159,11 @@ namespace Motor.Inquiry.Infrastructure.Migrations
                     b.Property<int>("ModelYear")
                         .HasColumnType("int");
 
+                    b.Property<string>("OwnerNationalId")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
                     b.Property<string>("PlateLetters")
                         .IsRequired()
                         .HasMaxLength(3)
@@ -182,6 +187,8 @@ namespace Motor.Inquiry.Infrastructure.Migrations
                     b.HasIndex("MakeId");
 
                     b.HasIndex("ModelId");
+
+                    b.HasIndex("OwnerNationalId");
 
                     b.HasIndex("SequenceNumber")
                         .IsUnique();

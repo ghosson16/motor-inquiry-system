@@ -9,6 +9,7 @@ using Motor.Inquiry.Application.Exceptions;
 using Motor.Inquiry.Application.Options;
 using Motor.Inquiry.Application.Resources;
 using Motor.Inquiry.Application.ServiceContracts;
+using Motor.Inquiry.Domain.Entities;
 using Motor.Inquiry.Domain.RepositoryContracts;
 
 
@@ -38,6 +39,8 @@ namespace Motor.Inquiry.Application.Services
                     logger.LogInformation("Valid inquiry record retrieved from the database for Citizen NationalId: {NationalId} and Vehicle SequenceNumber: {SequenceNumber}",
                         existingInquiry.NationalId, existingInquiry.SequenceNumber);
 
+                ValidateOwnership(localizer, existingInquiry.NationalId, existingInquiry.Vehicle.OwnerNationalId);
+
                 var mappedInquiry = mapper.Map<InquiryResponseDto>(existingInquiry);
 
                 mappedInquiry.Vehicle.Make = vehicleLookup.GetMakeName(existingInquiry.Vehicle.MakeId);
@@ -59,7 +62,12 @@ namespace Motor.Inquiry.Application.Services
                 vehicleDetails = await yaqeenCacheService.GetVehicleByPlateAsync(inquiryRequest.PlateNumbers!, inquiryRequest.PlateLetters!, cancellationToken);
             }
 
-            ValidateOwnership(localizer, citizenDetails, vehicleDetails);
+            if (citizenDetails == null || vehicleDetails == null)
+            {
+                throw new BadRequestException(localizer["FailedToProcessRequest"].Value);
+            }
+
+            ValidateOwnership(localizer, citizenDetails.NationalId, vehicleDetails.OwnerNationalId);
 
             var inquiryLog = await inquiryPersistenceService.SaveInquiryToDbAsync(citizenDetails!, vehicleDetails!, cancellationToken);
 
@@ -71,14 +79,9 @@ namespace Motor.Inquiry.Application.Services
             return inquiryResponse ?? throw new BadRequestException(localizer["FailedToProcessRequest"].Value);
         }
 
-        private static void ValidateOwnership(IStringLocalizer localizer, YaqeenCitizenResponseDto? citizen, YaqeenVehicleResponseDto? vehicle)
+        private static void ValidateOwnership(IStringLocalizer localizer, string nationalId, string ownerNationalId)
         {
-            if (citizen == null || vehicle == null)
-            {
-                throw new BadRequestException(localizer["FailedToProcessRequest"].Value);
-            }
-
-            if (citizen.NationalId != vehicle.OwnerNationalId)
+            if (nationalId != ownerNationalId)
             {
                 throw new BadRequestException(localizer["InvalidOwnership"]);
             }

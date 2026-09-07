@@ -16,6 +16,6 @@
         public int ModelYear { get; set; }
         public string Color { get; set; } = string.Empty;
         public string ChassisNumber { get; set; } = string.Empty;
-
+        public string OwnerNationalId { get; set; } = string.Empty;
     }
 }

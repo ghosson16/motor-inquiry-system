@@ -48,6 +48,11 @@ namespace Motor.Inquiry.Infrastructure.AppDb.EntityConfigurations
                 .HasMaxLength(17);
             builder.HasIndex(v => v.ChassisNumber)
                 .IsUnique();
+
+            builder.Property(v => v.OwnerNationalId)
+                .IsRequired()
+                .HasMaxLength(10);
+            builder.HasIndex(v => v.OwnerNationalId);
         }
     }
 }
