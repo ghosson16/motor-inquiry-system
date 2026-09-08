@@ -49,22 +49,20 @@ namespace Motor.Inquiry.Application.Services
             }
 
             var yaqeenCitizenRequest = mapper.Map<YaqeenCitizenRequestDto>(inquiryRequest);
-            var citizenDetails = await yaqeenCacheService.GetCitizenAsync(yaqeenCitizenRequest, cancellationToken);
+            var citizenDetails = await yaqeenCacheService.GetCitizenAsync(yaqeenCitizenRequest, cancellationToken) ?? throw new BadRequestException(localizer["FailedToProcessRequest"].Value);
+
 
             YaqeenVehicleResponseDto? vehicleDetails;
 
             if (!string.IsNullOrEmpty(inquiryRequest.SequenceNumber))
             {
-                vehicleDetails = await yaqeenCacheService.GetVehicleBySequenceNumberAsync(inquiryRequest.SequenceNumber, cancellationToken);
+                vehicleDetails = await yaqeenCacheService.GetVehicleBySequenceNumberAsync(inquiryRequest.SequenceNumber, cancellationToken) ?? throw new BadRequestException(localizer["FailedToProcessRequest"].Value);
+                ;
             }
             else
             {
-                vehicleDetails = await yaqeenCacheService.GetVehicleByPlateAsync(inquiryRequest.PlateNumbers!, inquiryRequest.PlateLetters!, cancellationToken);
-            }
-
-            if (citizenDetails == null || vehicleDetails == null)
-            {
-                throw new BadRequestException(localizer["FailedToProcessRequest"].Value);
+                vehicleDetails = await yaqeenCacheService.GetVehicleByPlateAsync(inquiryRequest.PlateNumbers!, inquiryRequest.PlateLetters!, cancellationToken) ?? throw new BadRequestException(localizer["FailedToProcessRequest"].Value);
+                
             }
 
             ValidateOwnership(localizer, citizenDetails.NationalId, vehicleDetails.OwnerNationalId);
