@@ -21,6 +21,7 @@ builder.Services.AddYaqeenHttpClient(builder.Configuration);
 builder.Services.AddCustomApiVersioning();
 builder.Services.AdddCustomDbContext(builder.Configuration);
 builder.Services.AddCustomLocalization();
+builder.Services.AddCustomCors(builder.Configuration);
 
 var app = builder.Build();
 
@@ -46,6 +47,8 @@ else
 {
     app.UseHsts();
 }
+
+app.UseCors();
 
 app.UseRateLimiter();
 app.MapControllers();
