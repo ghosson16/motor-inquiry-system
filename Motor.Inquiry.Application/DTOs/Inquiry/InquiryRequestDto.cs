@@ -1,4 +1,4 @@
-﻿namespace Motor.Inquiry.Application.DTOs
+﻿namespace Motor.Inquiry.Application.DTOs.Inquiry
 {
     /// <summary>
     /// Repesents the request data required to perform a motor inquiry.

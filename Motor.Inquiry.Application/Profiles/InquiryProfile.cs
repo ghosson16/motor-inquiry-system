@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
-using Motor.Inquiry.Application.DTOs;
 using Motor.Inquiry.Application.DTOs.External;
+using Motor.Inquiry.Application.DTOs.Inquiry;
 using Motor.Inquiry.Domain.Entities;
 
 namespace Motor.Inquiry.Application.Profiles

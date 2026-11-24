@@ -1,0 +1,290 @@
+﻿[
+  {
+    "companyId": 1,
+    "companyName": "Company A",
+    "insuranceType": 1,
+    "price": 550.00
+  },
+  {
+    "companyId": 1,
+    "companyName": "Company A",
+    "insuranceType": 2,
+    "price": 1200.00
+  },
+  {
+    "companyId": 2,
+    "companyName": "Company B",
+    "insuranceType": 1,
+    "price": 600.00
+  },
+  {
+    "companyId": 2,
+    "companyName": "Company B",
+    "insuranceType": 2,
+    "price": 1300.00
+  },
+  {
+    "companyId": 3,
+    "companyName": "Company C",
+    "insuranceType": 1,
+    "price": 580.00
+  },
+  {
+    "companyId": 3,
+    "companyName": "Company C",
+    "insuranceType": 2,
+    "price": 1250.00
+  },
+  {
+    "companyId": 4,
+    "companyName": "Company D",
+    "insuranceType": 1,
+    "price": 620.00
+  },
+  {
+    "companyId": 4,
+    "companyName": "Company D",
+    "insuranceType": 2,
+    "price": 1350.00
+  },
+  {
+    "companyId": 5,
+    "companyName": "Company E",
+    "insuranceType": 1,
+    "price": 590.00
+  },
+  {
+    "companyId": 5,
+    "companyName": "Company E",
+    "insuranceType": 2,
+    "price": 1280.00
+  },
+  {
+    "companyId": 6,
+    "companyName": "Company F",
+    "insuranceType": 1,
+    "price": 610.00
+  },
+  {
+    "companyId": 6,
+    "companyName": "Company F",
+    "insuranceType": 2,
+    "price": 1320.00
+  },
+  {
+    "companyId": 7,
+    "companyName": "Company G",
+    "insuranceType": 1,
+    "price": 570.00
+  },
+  {
+    "companyId": 7,
+    "companyName": "Company G",
+    "insuranceType": 2,
+    "price": 1270.00
+  },
+  {
+    "companyId": 8,
+    "companyName": "Company H",
+    "insuranceType": 1,
+    "price": 640.00
+  },
+  {
+    "companyId": 8,
+    "companyName": "Company H",
+    "insuranceType": 2,
+    "price": 1380.00
+  },
+  {
+    "companyId": 9,
+    "companyName": "Company I",
+    "insuranceType": 1,
+    "price": 600.00
+  },
+  {
+    "companyId": 9,
+    "companyName": "Company I",
+    "insuranceType": 2,
+    "price": 1300.00
+  },
+  {
+    "companyId": 10,
+    "companyName": "Company J",
+    "insuranceType": 1,
+    "price": 580.00
+  },
+  {
+    "companyId": 10,
+    "companyName": "Company J",
+    "insuranceType": 2,
+    "price": 1250.00
+  },
+  {
+    "companyId": 11,
+    "companyName": "Company K",
+    "insuranceType": 1,
+    "price": 610.00
+  },
+  {
+    "companyId": 11,
+    "companyName": "Company K",
+    "insuranceType": 2,
+    "price": 1320.00
+  },
+  {
+    "companyId": 12,
+    "companyName": "Company L",
+    "insuranceType": 1,
+    "price": 590.00
+  },
+  {
+    "companyId": 12,
+    "companyName": "Company L",
+    "insuranceType": 2,
+    "price": 1280.00
+  },
+  {
+    "companyId": 13,
+    "companyName": "Company M",
+    "insuranceType": 1,
+    "price": 620.00
+  },
+  {
+    "companyId": 13,
+    "companyName": "Company M",
+    "insuranceType": 2,
+    "price": 1350.00
+  },
+  {
+    "companyId": 14,
+    "companyName": "Company N",
+    "insuranceType": 1,
+    "price": 600.00
+  },
+  {
+    "companyId": 14,
+    "companyName": "Company N",
+    "insuranceType": 2,
+    "price": 1300.00
+  },
+  {
+    "companyId": 15,
+    "companyName": "Company O",
+    "insuranceType": 1,
+    "price": 580.00
+  },
+  {
+    "companyId": 15,
+    "companyName": "Company O",
+    "insuranceType": 2,
+    "price": 1250.00
+  },
+  {
+    "companyId": 16,
+    "companyName": "Company P",
+    "insuranceType": 1,
+    "price": 610.00
+  },
+  {
+    "companyId": 16,
+    "companyName": "Company P",
+    "insuranceType": 2,
+    "price": 1320.00
+  },
+  {
+    "companyId": 17,
+    "companyName": "Company Q",
+    "insuranceType": 1,
+    "price": 590.00
+  },
+  {
+    "companyId": 17,
+    "companyName": "Company Q",
+    "insuranceType": 2,
+    "price": 1280.00
+  },
+  {
+    "companyId": 18,
+    "companyName": "Company R",
+    "insuranceType": 1,
+    "price": 620.00
+  },
+  {
+    "companyId": 18,
+    "companyName": "Company R",
+    "insuranceType": 2,
+    "price": 1350.00
+  },
+  {
+    "companyId": 19,
+    "companyName": "Company S",
+    "insuranceType": 1,
+    "price": 600.00
+  },
+  {
+    "companyId": 19,
+    "companyName": "Company S",
+    "insuranceType": 2,
+    "price": 1300.00
+  },
+  {
+    "companyId": 20,
+    "companyName": "Company T",
+    "insuranceType": 1,
+    "price": 580.00
+  },
+  {
+    "companyId": 20,
+    "companyName": "Company T",
+    "insuranceType": 2,
+    "price": 1250.00
+  },
+  {
+    "companyId": 21,
+    "companyName": "Company U",
+    "insuranceType": 1,
+    "price": 610.00
+  },
+  {
+    "companyId": 21,
+    "companyName": "Company U",
+    "insuranceType": 2,
+    "price": 1320.00
+  },
+  {
+    "companyId": 22,
+    "companyName": "Company V",
+    "insuranceType": 1,
+    "price": 590.00
+  },
+  {
+    "companyId": 22,
+    "companyName": "Company V",
+    "insuranceType": 2,
+    "price": 1280.00
+  },
+  {
+    "companyId": 23,
+    "companyName": "Company W",
+    "insuranceType": 1,
+    "price": 620.00
+  },
+  {
+    "companyId": 23,
+    "companyName": "Company W",
+    "insuranceType": 2,
+    "price": 1350.00
+  },
+  {
+    "companyId": 24,
+    "companyName": "Company X",
+    "insuranceType": 1,
+    "price": 600.00
+  },
+  {
+    "companyId": 24,
+    "companyName": "Company X",
+    "insuranceType": 2,
+    "price": 1300.00
+  }
+]

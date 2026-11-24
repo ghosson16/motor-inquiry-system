@@ -1,4 +1,4 @@
-﻿using Motor.Inquiry.Application.DTOs;
+﻿using Motor.Inquiry.Application.DTOs.Inquiry;
 
 namespace Motor.Inquiry.Application.ServiceContracts
 {

@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Motor.Inquiry.Application.Common.Models;
-using Motor.Inquiry.Application.DTOs;
+using Motor.Inquiry.Application.DTOs.Inquiry;
 using Motor.Inquiry.Application.ServiceContracts;
 
 namespace Motor.Inquiry.API.Controllers

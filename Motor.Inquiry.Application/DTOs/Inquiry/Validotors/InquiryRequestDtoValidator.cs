@@ -2,7 +2,7 @@
 using Microsoft.Extensions.Localization;
 using Motor.Inquiry.Application.Resources;
 
-namespace Motor.Inquiry.Application.DTOs.Validotors
+namespace Motor.Inquiry.Application.DTOs.Inquiry.Validotors
 {
     public class InquiryRequestDtoValidator : AbstractValidator<InquiryRequestDto>
     {
