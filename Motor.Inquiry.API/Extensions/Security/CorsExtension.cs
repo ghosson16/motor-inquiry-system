@@ -14,7 +14,7 @@ namespace Motor.Inquiry.API.Extensions.Security
 
                     policyBuilder.WithOrigins(corsOptions.AllowedOrigins)
                     .AllowAnyHeader()
-                    .WithMethods("POST");
+                    .AllowAnyMethod();
                 });
             });
 
