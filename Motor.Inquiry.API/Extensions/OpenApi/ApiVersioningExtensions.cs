@@ -36,7 +36,7 @@ namespace Motor.Inquiry.API.Extensions.OpenApi
                     options.SwaggerEndpoint($"/openapi/{description.GroupName}.json", description.GroupName.ToUpperInvariant());
                 }
 
-                options.RoutePrefix = string.Empty;
+                options.RoutePrefix = "swagger";
             });
 
             return app;

@@ -11,4 +11,7 @@
     <Project Path="Yaqeen.Domain/Yaqeen.Domain.csproj" />
     <Project Path="Yaqeen.Infrastructure/Yaqeen.Infrastructure.csproj" />
   </Folder>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
 </Solution>

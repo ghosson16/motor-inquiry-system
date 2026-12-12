@@ -12,10 +12,10 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["Yaqeen.API/Yaqeen.API.csproj", "Yaqeen.API/"]
-COPY ["Yaqeen.Application/Yaqeen.Application.csproj", "Yaqeen.Application/"]
-COPY ["Yaqeen.Domain/Yaqeen.Domain.csproj", "Yaqeen.Domain/"]
-COPY ["Yaqeen.Infrastructure/Yaqeen.Infrastructure.csproj", "Yaqeen.Infrastructure/"]
+COPY ["Yaqeen.API/Yaqeen.API.csproj","Yaqeen.API/"]
+COPY ["Yaqeen.Application/Yaqeen.Application.csproj","Yaqeen.Application/"]
+COPY ["Yaqeen.Domain/Yaqeen.Domain.csproj","Yaqeen.Domain/"]
+COPY ["Yaqeen.Infrastructure/Yaqeen.Infrastructure.csproj","Yaqeen.Infrastructure/"]
 RUN dotnet restore "./Yaqeen.API/Yaqeen.API.csproj"
 COPY . .
 WORKDIR "/src/Yaqeen.API"

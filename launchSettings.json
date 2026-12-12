@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Docker Compose": {
+      "commandName": "DockerCompose",
+      "commandVersion": "1.0",
+      "serviceActions": {
+        "motor.inquiry.api": "StartDebugging",
+        "yaqeen.api": "StartDebugging"
+      }
+    }
+  }
+}

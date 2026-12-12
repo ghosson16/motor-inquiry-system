@@ -12,10 +12,10 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["Motor.Inquiry.API/Motor.Inquiry.API.csproj", "Motor.Inquiry.API/"]
-COPY ["Motor.Inquiry.Application/Motor.Inquiry.Application.csproj", "Motor.Inquiry.Application/"]
-COPY ["Motor.Inquiry.Domain/Motor.Inquiry.Domain.csproj", "Motor.Inquiry.Domain/"]
-COPY ["Motor.Inquiry.Infrastructure/Motor.Inquiry.Infrastructure.csproj", "Motor.Inquiry.Infrastructure/"]
+COPY ["Motor.Inquiry.API/Motor.Inquiry.API.csproj","Motor.Inquiry.API/"]
+COPY ["Motor.Inquiry.Application/Motor.Inquiry.Application.csproj","Motor.Inquiry.Application/"]
+COPY ["Motor.Inquiry.Domain/Motor.Inquiry.Domain.csproj","Motor.Inquiry.Domain/"]
+COPY ["Motor.Inquiry.Infrastructure/Motor.Inquiry.Infrastructure.csproj","Motor.Inquiry.Infrastructure/"]
 RUN dotnet restore "./Motor.Inquiry.API/Motor.Inquiry.API.csproj"
 COPY . .
 WORKDIR "/src/Motor.Inquiry.API"
